@@ -67,15 +67,15 @@ In the current digital landscape, language learning platforms like Duolingo offe
 Async-Linguist addresses this gap by providing a RESTful API that automates the transition from a simple string of text to a complex pedagogical hierarchy. By integrating automated translation and high-fidelity transcription, the API allows for the dynamic creation of verified vocabulary lists, pronunciation guides, and interactive exercises, effectively "programming" a personalised path to fluency.
 
 ### 1.2 System Context
-The Async-Linguist is not a standalone application but the orchestrating heart of a distributed system. It serves as the bridge between three distinct layers:
-The Persistent Layer: A PostgreSQL database that maintains the 10-tier hierarchy of languages, courses, and word-senses.
+The Async-Linguist is not a standalone application but a distributed system. It serves as the bridge between three distinct layers:
+The Database layer: A PostgreSQL database that maintains stores resources like languages, courses etc.
 The Consumer Layer (Human Client): A web-based dashboard where admins build courses and students interact with learning resources.
 The Processing Layer (Machine Services): Two specialized auxiliary services running in Docker containers:
 LibreTranslate Service: Used for the initial machine translation and tokenization of sentences into discrete words.
 Transcription Service (Whisper): Used to convert student voice recordings into text for pronunciation assessment and to generate initial audio resources for vocabulary.
 
 ### 1.3 The API as a First-Class Citizen
-The system is designed with an API-first approach. While the E web app is the primary consumer, the API is designed to be fully addressable by any machine-to-machine client. For instance, an automated script could "feed" the API thousands of sentences via the /sentences endpoint, and the API would coordinate with its auxiliary services to build an entire course library without human intervention. This separation ensures that the business logic (learning paths and user progress) remains independent of the specific translation or transcription technologies used.
+The system is designed with an API-first approach. While the web app is the primary consumer, the API is designed to be fully addressable by any machine-to-machine client. For instance, an automated script could "feed" the API thousands of sentences via the /sentences endpoint, and the API would coordinate with its auxiliary services to build an entire course library without human intervention. This separation ensures that the business logic (learning paths and user progress) remains independent of the specific translation or transcription technologies used.
 
 ---
 
@@ -139,21 +139,21 @@ Describe at least one client and one service that could use your Web API. You mu
 :pencil2: *Write your text here*
 
 The Async-Linguist is designed for two primary categories of consumers: human educators/students and automated background processes.
-### 3.1 Human-Usable Client: The Echo-4 Web Dashboard
+### 3.1 Human-Usable Client: The Web Dashboard
 The primary human-driven client is a React-based Web Application. Its purpose is to provide a graphical interface for course administration and interactive learning.
 
 #### API Usage:
 * Content Management: Admins use POST, PUT, and DELETE on /courses, /sections, and /chapters to build the curriculum.
 * Interactive Learning: Students use GET to retrieve a list of Tasks for a specific Chapter.
-* Pronunciation Feedback: When a student records their voice, the client sends a POST request to /api/attempts with the audio blob. The client then polls or waits for the GET /api/attempts/{id}/result to show the student their accuracy score.
+* Pronunciation Feedback: When a student records their voice, the client sends a POST request to /api/attempts with the audio blob. The client then waits for the results to show the student their accuracy score.
 
 ### 3.2 Machine-to-Machine Service: The Auto-Ingestor & Processor
-A separate Node.js/Python script acts as a machine-to-machine client. Its purpose is to automate the populating of courses from external text corpora (like news articles or books) without human intervention.
+A separate Node.js/Python script acts as a machine-to-machine client. Its purpose is to automate the populating of courses without human intervention.
 
 #### API Usage:
 * Automated Tokenization: The script sends a raw paragraph via POST to /api/sentences.
 * Background Processing: The API receives the sentence and initiates a call to the LibreTranslate auxiliary service.
-* Resource Creation: Once the translation is received, the API automatically generates Word and Meaning resources. The machine client then uses GET /api/sentences/{id}/words to verify that the hierarchy was created successfully.
+* Resource Creation: Once the translation is received, the API automatically generates Word and Meaning resources
 ---
 
 ## Related work
@@ -179,7 +179,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 :pencil2: *Write your text here*
 
 ### Classification & Documentation: 
-Our project utilizes the[ LibreTranslate API](https://docs.libretranslate.com/) (https://docs.libretranslate.com/guides/installation/) as an auxiliary service. We classify this as a "Resource-based REST" service. It treats translation requests as resources.
+Our project utilizes the[ LibreTranslate API](https://docs.libretranslate.com/guides/installation/) as an auxiliary service. We classify this as a "Resource-based REST" service. It treats translation requests as resources.
 
 ### Justification with Examples:
 * Uniform Interface: It uses standard HTTP methods, such as POST /translate, where the client sends a JSON body and receives a JSON response.
@@ -201,7 +201,7 @@ A notable client that uses this API is the LibreTranslater Android App (availabl
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
-During this deliverable, we utilized AI tools (Gemini) for initial brainstorming and to refine our concept. We used these tools to our project's resource hierarchy. We used AI to improve the linguistic quality of our final report, making sure the writing style remains formal and professional.
+During this deliverable, we utilized AI tools (Gemini) for initial brainstorming and to refine our concept. We used these tools to validate our project's resource hierarchy. We used AI to improve the linguistic quality of our final report, making sure the writing style remains formal and professional.
 
 ---
 
