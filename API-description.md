@@ -175,6 +175,21 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 :pencil2: *Write your text here*
 
+### Classification & Documentation: 
+Our project utilizes the[ LibreTranslate API](https://docs.libretranslate.com/) (https://docs.libretranslate.com/guides/installation/) as an auxiliary service. We classify this as a "Resource-based REST" service. It treats translation requests as resources.
+
+### Justification with Examples:
+* Uniform Interface: It uses standard HTTP methods, such as POST /translate, where the client sends a JSON body and receives a JSON response.
+* Statelessness: Each request contains all the information needed (text, source language, target language). Each request is processed independently.
+* Resource Addressability: We can access specific resources like /languages to get a list of supported translation models.
+
+### Example Client: 
+
+A notable client that uses this API is the LibreTranslater Android App (available on F-Droid).
+
+* How it interacts: The app acts as a human-usable interface. When a user types a sentence, the app sends a POST request to a LibreTranslate instance.
+* What it offers: It provides users with a private and offline translation tool.
+
 ---
 
 # Use of AI
