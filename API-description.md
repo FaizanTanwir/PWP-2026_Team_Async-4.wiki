@@ -196,7 +196,7 @@ A notable client that uses this API is the LibreTranslater Android App (availabl
 
 ---
 
-:pencil1: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
 During this deliverable, we utilized AI tools (Gemini) for initial brainstorming and to refine our concept. We used these tools to our project's resource hierarchy. We used AI to improve the linguistic quality of our final report, making sure the writing style remains formal and professional.
 
