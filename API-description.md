@@ -62,6 +62,21 @@ A really short version of an overview for the RESTful Web API could be:
 
 :pencil2: *Write your description here*
 
+*1.1 Motivation*
+In the current digital landscape, language learning platforms like Duolingo offer rigid, pre-defined curricula that often fail to cater to the specific linguistic needs of minority language speakers (e.g., Urdu speakers learning Finnish). Educators and advanced learners require a programmable way to generate structured, context-rich learning materials from raw, everyday sentences.
+Async-Linguist addresses this gap by providing a RESTful API that automates the transition from a simple string of text to a complex pedagogical hierarchy. By integrating automated translation and high-fidelity transcription, the API allows for the dynamic creation of verified vocabulary lists, pronunciation guides, and interactive exercises, effectively "programming" a personalised path to fluency.
+
+*1.2 System Context*
+The Async-Linguist is not a standalone application but the orchestrating heart of a distributed system. It serves as the bridge between three distinct layers:
+The Persistent Layer: A PostgreSQL database that maintains the 10-tier hierarchy of languages, courses, and word-senses.
+The Consumer Layer (Human Client): A web-based dashboard where admins build courses and students interact with learning resources.
+The Processing Layer (Machine Services): Two specialized auxiliary services running in Docker containers:
+LibreTranslate Service: Used for the initial machine translation and tokenization of sentences into discrete words.
+Transcription Service (Whisper): Used to convert student voice recordings into text for pronunciation assessment and to generate initial audio resources for vocabulary.
+
+*1.3 The API as a First-Class Citizen*
+The system is designed with an API-first approach. While the E web app is the primary consumer, the API is designed to be fully addressable by any machine-to-machine client. For instance, an automated script could "feed" the API thousands of sentences via the /sentences endpoint, and the API would coordinate with its auxiliary services to build an entire course library without human intervention. This separation ensures that the business logic (learning paths and user progress) remains independent of the specific translation or transcription technologies used.
+
 ---
 
 
