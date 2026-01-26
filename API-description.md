@@ -106,6 +106,17 @@ This section is important because it outlines the concepts that you will later i
 
 :pencil2: *Write your text here and draw the diagram*
 
+The API follows a Resource-Oriented Architecture (ROA), where every entity in the language learning hierarchy is an independent, addressable object. This allows clients to navigate the pedagogical structure through unique URIs.
+
+The system is modeled as a nested hierarchy, but each resource maintains its own lifecycle and can be accessed or modified independently.
+* Course (/api/courses/{id}): The root resource. It links two Language resources (Source and Target).
+* Section (/api/sections/{id}): A high-level organizational unit. It belongs to a Course.
+* Chapter (/api/chapters/{id}): A thematic container (e.g., "Dining Out") that aggregates specific learning objectives.
+* Task (/api/tasks/{id}): A specific pedagogical unit. A specialized type of Task is the Exercise, which dynamically pulls questions from its parent Chapter.
+* Sentence (/api/sentences/{id}): The core data unit. It represents a full string of text in the target language. Posting a new sentence triggers the machine-to-machine integration with the auxiliary translation service.
+* Word (/api/words/{id}): A fine-grained resource extracted from Sentences. Each word contains metadata for Pronunciation and a collection of Meanings.
+* Attempt (/api/attempts/{id}): A user-generated resource created when a student submits a voice recording for transcription and comparison.
+
 ---
 
 ## API consumers
