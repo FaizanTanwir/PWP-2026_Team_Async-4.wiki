@@ -209,8 +209,8 @@ During this deliverable, we utilized AI tools (Gemini) for initial brainstorming
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Wiki Setup & Git Configuration|Muhammad Faizan Tanveer|3.5 hours| 
+|System Architecture, Diagrams, Requirement Analysis|Atif Bashir|4 hours| 
+|API Design & ROA Documentation|Arshman Tariq|4 hours| 
+|Related Work & Requirements Analysis|Muhammad Bilal|3 hours| 
 |||| 
