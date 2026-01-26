@@ -135,7 +135,23 @@ Describe at least one client and one service that could use your Web API. You mu
 
 :pencil2: *Write your text here*
 
+The Async-Linguist is designed for two primary categories of consumers: human educators/students and automated background processes.
+### 3.1 Human-Usable Client: The Echo-4 Web Dashboard
+The primary human-driven client is a React-based Web Application. Its purpose is to provide a graphical interface for course administration and interactive learning.
 
+#### API Usage:
+* Content Management: Admins use POST, PUT, and DELETE on /courses, /sections, and /chapters to build the curriculum.
+* Interactive Learning: Students use GET to retrieve a list of Tasks for a specific Chapter.
+* Pronunciation Feedback: When a student records their voice, the client sends a POST request to /api/attempts with the audio blob. The client then polls or waits for the GET /api/attempts/{id}/result to show the student their accuracy score.
+
+### 3.2 Machine-to-Machine Service: The Auto-Ingestor & Processor
+A separate Node.js/Python script acts as a machine-to-machine client. Its purpose is to automate the populating of courses from external text corpora (like news articles or books) without human intervention.
+
+#### API Usage:
+* Automated Tokenization: The script sends a raw paragraph via POST to /api/sentences.
+* Background Processing: The API receives the sentence and initiates a call to the LibreTranslate auxiliary service.
+* Resource Creation: Once the translation is received, the API automatically generates Word and Meaning resources. The machine client then uses GET /api/sentences/{id}/words to verify that the hierarchy was created successfully.
+---
 
 ## Related work
 <details>
