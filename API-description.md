@@ -118,6 +118,7 @@ The system is modeled as a nested hierarchy, but each resource maintains its own
 * Attempt (/api/attempts/{id}): A user-generated resource created when a student submits a voice recording for transcription and comparison.
 
 <img width="506" height="629" alt="diagram" src="https://github.com/user-attachments/assets/8f2c20dd-efc3-4b3c-b31a-8678bc73dbda" />
+
 ---
 
 ## API consumers
