@@ -117,7 +117,7 @@ The system is modeled as a nested hierarchy, but each resource maintains its own
 * Word (/api/words/{id}): A fine-grained resource extracted from Sentences. Each word contains metadata for Pronunciation and a collection of Meanings.
 * Attempt (/api/attempts/{id}): A user-generated resource created when a student submits a voice recording for transcription and comparison.
 
-
+<img width="506" height="629" alt="diagram" src="https://github.com/user-attachments/assets/8f2c20dd-efc3-4b3c-b31a-8678bc73dbda" />
 ---
 
 ## API consumers
@@ -125,7 +125,6 @@ The system is modeled as a nested hierarchy, but each resource maintains its own
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
-<img width="506" height="629" alt="diagram" src="https://github.com/user-attachments/assets/8f2c20dd-efc3-4b3c-b31a-8678bc73dbda" />
 
 
 <bloquote>
