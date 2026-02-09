@@ -84,7 +84,11 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 ||||||| 
 ||||||| 
-||||||| 
+|||||||
+
+## Language Table
+### Description
+The Language model stores supported languages in the system. It is used to define which languages are used in courses. 
 
 |**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
 |:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
