@@ -78,18 +78,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ---
 
 :pencil2: *The table can have the following structure*
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Name | Type | Restrictions | Description | Characteristics | Relations
--- | -- | -- | -- | -- | --
-id | Integer | NOT NULL | Unique identifier for language | Primary Key, Auto Increment | —
-name | VARCHAR(100) | NOT NULL | Name of the language | Unique | —
-code | VARCHAR(10) | NOT NULL | Short language code (e.g., en, fi) | Unique | —
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**| |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:| |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys| ||||||| ||||||| |||||||
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
