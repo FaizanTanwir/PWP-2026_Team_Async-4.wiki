@@ -99,6 +99,120 @@ The Language model stores supported languages in the system. It is used to defin
 ||||||
 ||||||
 
+## Course Table
+### Description
+The Course model represents a learning course. Each course connects a source language and a target language.
+
+|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
+|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
+|id|Integer|NOT NULL|Unique identifier for course|Primary Key|—|
+|title|VARCHAR(255)|NOT NULL|Course title|—|—|
+|source_language_id|Integer|NOT NULL|Source language of course|—|Foreign Key → Language.id|
+|target_language_id|Integer|NOT NULL|Target language of course|—|Foreign Key → Language.id|
+||||||
+||||||
+||||||
+
+## Section Table
+### Description
+The Section model organizes courses into smaller learning parts.
+|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
+|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
+|id|Integer|NOT NULL|Unique identifier for section|Primary Key|—|
+|title|VARCHAR(255)|NOT NULL|Section name|—|—|
+|course_id|Integer|NOT NULL|Course that section belongs to|—|Foreign Key → Course.id|
+||||||
+||||||
+||||||
+
+## Chapter Table
+### Description
+The Chapter model represents a topic inside a section. It groups tasks and learning materials.
+
+|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
+|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
+|id|Integer|NOT NULL|Unique identifier for chapter|Primary Key|—|
+|title|VARCHAR(255)|NOT NULL|Chapter title|—|—|
+|section_id|Integer|NOT NULL|Section that chapter belongs to|—|Foreign Key → Section.id|
+||||||
+||||||
+||||||
+
+## Task Table
+### Description
+The Task model represents learning activities such as pronunciation exercises or practice tasks.
+
+|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
+|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
+|id|Integer|NOT NULL|Unique identifier for task|Primary Key|—|
+|title|VARCHAR(255)|NOT NULL|Task title|—|—|
+|description|TEXT|Optional|Additional explanation about task|—|—|
+|chapter_id|Integer|NOT NULL|Chapter that task belongs to|—|Foreign Key → Chapter.id|
+||||||
+||||||
+||||||
+
+## Sentence Table
+### Description
+The Sentence model stores learning sentences. Sentences are used to generate vocabulary and exercises.
+
+|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
+|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
+|id|Integer|NOT NULL|Unique identifier for sentence|Primary Key|—|
+|text|TEXT|NOT NULL|The sentence content|—|—|
+|chapter_id|Integer|NOT NULL|Chapter containing sentence|—|Foreign Key → Chapter.id|
+|task_id|Integer|NOT NULL|Task containing sentence|—|Foreign Key → Task.id|
+||||||
+||||||
+||||||
+## Word Table
+### Description
+The Word model stores individual vocabulary words extracted from sentences.
+|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
+|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
+|id|Integer|NOT NULL|Unique identifier for word|Primary Key|—|
+|text|VARCHAR(255)|NOT NULL|Word text|—|—|
+|pronunciation|TEXT|Optional|Pronunciation information|—|—|
+||||||
+||||||
+||||||
+
+## Meaning Table
+### Description
+The Word model stores individual vocabulary words extracted from sentences.
+|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
+|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
+|id|Integer|NOT NULL|Unique identifier for meaning|Primary Key|—|
+|meaning_text|TEXT|NOT NULL|Translation or explanation of word|—|—|
+|word_id|Integer|NOT NULL|Word this meaning belongs to|—|Foreign Key → Word.id|
+||||||
+||||||
+||||||
+## SentenceWord Table
+### Description
+The SentenceWord model connects sentences and words. It allows one sentence to contain multiple words and one word to appear in multiple sentences.
+|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
+|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
+|sentence_id|Integer|NOT NULL|Sentence identifier|Composite Primary Key|Foreign Key → Sentence.id|
+|word_id|Integer|NOT NULL|Word identifier|Composite Primary Key|Foreign Key → Word.id|
+||||||
+||||||
+||||||
+
+## Attempt Table
+### Description
+The Attempt model stores pronunciation attempts made for sentences. It includes speech transcription and scoring information.
+|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
+|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
+|id|Integer|NOT NULL|Unique identifier for attempt|Primary Key|—|
+|audio_path|TEXT|NOT NULL|Location of audio file|—|—|
+|transcription|TEXT|Optional|Speech converted into text|—|—|
+|score|FLOAT|Optional|Pronunciation accuracy score|Default 0|—|
+|sentence_id|Integer|NOT NULL|Sentence linked to attempt|—|Foreign Key → Sentence.id|
+||||||
+||||||
+||||||
+
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
