@@ -86,20 +86,15 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ||||||| 
 ||||||| 
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Name | Type | Restrictions | Description | Characteristics | Relations
--- | -- | -- | -- | -- | --
-id | Integer | NOT NULL | Unique identifier for language | Primary Key, Auto increment | —
-name | VARCHAR(100) | NOT NULL | Name of the language | Unique | —
-code | VARCHAR(10) | NOT NULL | Short language code (example: en, fi) | Unique | —
-  |   |   |   |   |  
-  |   |   |   |   |  
+|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
+|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
+|id|Integer|NOT NULL|Unique identifier for language|Primary Key, Auto increment|—|
+|name|VARCHAR(100)|NOT NULL|Name of the language|Unique|—|
+|code|VARCHAR(10)|NOT NULL|Short language code (example: en, fi)|Unique|—|
+||||||
+||||||
+||||||
 
-</body></html><!--EndFragment-->
-</body>
-</html>
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
