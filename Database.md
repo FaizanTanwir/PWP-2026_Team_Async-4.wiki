@@ -92,9 +92,9 @@ The Language model stores supported languages in the system. It is used to defin
 
 |**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
 |:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier for language|Primary Key, Auto increment|—|
-|name|VARCHAR(100)|NOT NULL|Name of the language|Unique|—|
-|code|VARCHAR(10)|NOT NULL|Short language code (example: en, fi)|Unique|—|
+|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto increment|—|
+|name|VARCHAR(100)|NOT NULL|Full language name|Unique|—|
+|code|VARCHAR(10)|NOT NULL|ISO short code (example: en, fi)|Unique|—|
 ||||||
 ||||||
 ||||||
@@ -105,96 +105,60 @@ The Course model represents a learning course. Each course connects a source lan
 
 |**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
 |:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier for course|Primary Key|—|
+|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto-inc|—|
 |title|VARCHAR(255)|NOT NULL|Course title|—|—|
-|source_language_id|Integer|NOT NULL|Source language of course|—|Foreign Key → Language.id|
-|target_language_id|Integer|NOT NULL|Target language of course|—|Foreign Key → Language.id|
+|source_language_id|Integer|NOT NULL|Source language of course|Foreign Key|Language.id (RESTRICT)|
+|target_language_id|Integer|NOT NULL|Target language of course|Foreign Key|Language.id (RESTRICT)|
 ||||||
 ||||||
 ||||||
 
-## Section Table
+## Unit Table
 ### Description
-The Section model organizes courses into smaller learning parts.
-|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
-|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier for section|Primary Key|—|
-|title|VARCHAR(255)|NOT NULL|Section name|—|—|
-|course_id|Integer|NOT NULL|Course that section belongs to|—|Foreign Key → Course.id|
-||||||
-||||||
-||||||
-
-## Chapter Table
-### Description
-The Chapter model represents a topic inside a section. It groups tasks and learning materials.
+Organizes learning content into thematic topics (Greetings, Travel, etc.).
+We simplified the "Section -> Chapter -> Task" hierarchy into a unified Unit entity to reduce database complexity while maintaining the same pedagogical structure.
 
 |**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
 |:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier for chapter|Primary Key|—|
-|title|VARCHAR(255)|NOT NULL|Chapter title|—|—|
-|section_id|Integer|NOT NULL|Section that chapter belongs to|—|Foreign Key → Section.id|
-||||||
-||||||
-||||||
-
-## Task Table
-### Description
-The Task model represents learning activities such as pronunciation exercises or practice tasks.
-
-|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
-|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier for task|Primary Key|—|
-|title|VARCHAR(255)|NOT NULL|Task title|—|—|
-|description|TEXT|Optional|Additional explanation about task|—|—|
-|chapter_id|Integer|NOT NULL|Chapter that task belongs to|—|Foreign Key → Chapter.id|
+|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto-inc|—|
+|title|VARCHAR(255)|NOT NULL|Unit name|—|—|
+|course_id|Integer|NOT NULL|Associated course|Foreign Key|Course.id (CASCADE)|
 ||||||
 ||||||
 ||||||
 
 ## Sentence Table
 ### Description
-The Sentence model stores learning sentences. Sentences are used to generate vocabulary and exercises.
+Stores the core study material including target text and its translation.
 
 |**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
 |:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier for sentence|Primary Key|—|
-|text|TEXT|NOT NULL|The sentence content|—|—|
-|chapter_id|Integer|NOT NULL|Chapter containing sentence|—|Foreign Key → Chapter.id|
-|task_id|Integer|NOT NULL|Task containing sentence|—|Foreign Key → Task.id|
+|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto-inc|—|
+|text_target|TEXT|NOT NULL|Sentence in Finnish|—|—|
+|text_source|TEXT|NOT NULL|Sentence in English|—|—|
+|unit_id|Integer|NOT NULL|Parent unit|Foreign Key|Unit.id (CASCADE)|
 ||||||
 ||||||
 ||||||
 ## Word Table
 ### Description
-The Word model stores individual vocabulary words extracted from sentences.
+Stores individual vocabulary tokens and their dictionary forms.
 |**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
 |:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier for word|Primary Key|—|
-|text|VARCHAR(255)|NOT NULL|Word text|—|—|
-|pronunciation|TEXT|Optional|Pronunciation information|—|—|
-||||||
+|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto-inc|—|
+|term|VARCHAR(255)|NOT NULL|Word as it appears|—|—|
+|lemma|VARCHAR(255)|NULLABLE|Dictionary/Root form|—|—|
+|translation|VARCHAR(255)|NULLABLE|Word-level translation|—|—|
 ||||||
 ||||||
 
-## Meaning Table
-### Description
-The Word model stores individual vocabulary words extracted from sentences.
-|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
-|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier for meaning|Primary Key|—|
-|meaning_text|TEXT|NOT NULL|Translation or explanation of word|—|—|
-|word_id|Integer|NOT NULL|Word this meaning belongs to|—|Foreign Key → Word.id|
-||||||
-||||||
-||||||
 ## SentenceWord Table
 ### Description
 The SentenceWord model connects sentences and words. It allows one sentence to contain multiple words and one word to appear in multiple sentences.
 |**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
 |:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|sentence_id|Integer|NOT NULL|Sentence identifier|Composite Primary Key|Foreign Key → Sentence.id|
-|word_id|Integer|NOT NULL|Word identifier|Composite Primary Key|Foreign Key → Word.id|
+|sentence_id|Integer|NOT NULL|Linked sentence|Composite PK, FK|Sentence.id (CASCADE)|
+|word_id|Integer|NOT NULL|Linked word|Composite PK, FK|Word.id (CASCADE)|
 ||||||
 ||||||
 ||||||
@@ -204,11 +168,11 @@ The SentenceWord model connects sentences and words. It allows one sentence to c
 The Attempt model stores pronunciation attempts made for sentences. It includes speech transcription and scoring information.
 |**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
 |:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier for attempt|Primary Key|—|
-|audio_path|TEXT|NOT NULL|Location of audio file|—|—|
-|transcription|TEXT|Optional|Speech converted into text|—|—|
-|score|FLOAT|Optional|Pronunciation accuracy score|Default 0|—|
-|sentence_id|Integer|NOT NULL|Sentence linked to attempt|—|Foreign Key → Sentence.id|
+|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto-inc|—|
+|audio_url|TEXT|NOT NULL|Path to audio file|—|—|
+|score|FLOAT|DEFAULT 0|Accuracy score|—|—|
+|sentence_id|Integer|NOT NULL|Sentence practiced|FK|Sentence.id (CASCADE)|
+|created_at|TIMESTAMP|NOT NULL|Time of attempt|Default: NOW|—|
 ||||||
 ||||||
 ||||||
@@ -260,6 +224,11 @@ The Attempt model stores pronunciation attempts made for sentences. It includes 
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
+
+- AI is used for refining the documentation and keeping it clear enough to follow.
+- Debugging Docker networking issues between the API and PostgreSQL
+- Creating the setup document (i.e `README.md`) file for the project
+- Debugging typescript related issues
 ---
 
 # Resources allocation 
