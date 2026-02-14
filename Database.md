@@ -179,7 +179,8 @@ The Attempt model stores pronunciation attempts made for sentences. It includes 
 
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
-<img width="1047" height="957" alt="er-diagram-aysnc-linguist_1" src="https://github.com/user-attachments/assets/ef97446b-3e9b-4274-9e56-bcb92080fe8e" />
+
+<img width="1067" height="767" alt="er-diagram-aysnc-linguist_1" src="https://github.com/user-attachments/assets/d9457f6c-5537-4963-9337-44833325bd87" />
 
 
 ---
