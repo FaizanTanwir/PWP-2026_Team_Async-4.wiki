@@ -238,6 +238,6 @@ The Attempt model stores pronunciation attempts made for sentences. It includes 
 |:------: |:----------:|:----------------:|
 |Designed the relational schema, created the Crow's Foot ERD, and optimized table normalization.|Arshman Tariq|4h| 
 |Set up Docker Compose, configured PostgreSQL 15 / pgAdmin services, and managed environment variables.|Muhammad Bilal|5h| 
-|Created entities with TypeScript decorators, implemented explicit ON DELETE constraints, and managed composite keys.|Muhammad Faizan Tanwir|5h| 
+|Created entities with TypeScript decorators, implemented explicit ON DELETE constraints, and managed composite keys.|Muhammad Faizan Tanveer|5h| 
 |Developed the migration strategy, the automated seeding script, the SQL dump, and the technical README.md.|Atif Bashir|4h| 
 |||| 
