@@ -138,6 +138,10 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
+Using functional tests with Jest, we were able to identify and resolve data integrity issues in `Sentences` and `Attempts` modules. We had records where child resources were not correctly mapping the parent foreign keys during `PATCH`.
+
+Also when edge cases like `NotFoundException (404)` ensured that our API handles errors gracefully when user requests a resource that does not exist. This was critical to prevent internal server errors (500).
+
 ---
 
 ## REST conformance
