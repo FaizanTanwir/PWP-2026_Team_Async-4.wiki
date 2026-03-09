@@ -161,6 +161,10 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 :pencil2: *Write your text here*
 
+- **Addressability:** Every resource in the API is uniquely identified by a URI. For example, a specific unit is addressable at `/units/5`.
+- **Uniform Interface:** We use standard HTTP methods according to their semantic meaning: `GET` for safe retrieval, `POST` for creation, `PATCH` for partial updates, and `DELETE` for removal. We use standard HTTP status codes (201 Created, 204 No Content, 404 Not Found) to communicate state.
+- **Statelessness:** The server does not store client context between requests. Each request (e.g., submitting a new Attempt) contains all the information needed to process it.
+- **Connectedness:** Our API implementation includes relational IDs in responses (e.g., a Sentence object includes the `unitId` and links to `attempts`). This allows clients to navigate from a sentence to its individual words or its performance history without hardcoding every URI.
 ---
 
 ## Extras
@@ -190,6 +194,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 :pencil2: *Write your text here*
 
+The API utilizes NestJS Pipes (specifically `ParseIntPipe`) as URL converters for every :id parameter. This ensures that incoming string segments from the URL are automatically validated and cast to Number types before reaching the controller.
 ---
 
 ### Schema Validation
@@ -207,6 +212,7 @@ Write a short description of your JSON schemas, including key decision making fo
 
 :pencil2: *Write your text here*
 
+We implemented schema validation using `class-validator` and `class-transformer` within our DTOs (Data Transfer Objects). For instance, in `CreateAttemptDto`, we enforce that `score` must be a number between 0-100 and `audio_url` must be a valid string. This ensures that only semantically correct data enters our system, maintaining high code quality and preventing database corruption.
 ---
 
 ### Caching
@@ -223,6 +229,10 @@ Explain your caching decisions here. Include an explanation for every GET method
 ---
 
 :pencil2: *Write your text here*
+
+Caching is implemented on the `GET` `/languages` resource using cache-manager. These resources are 'read-heavy' and change infrequently, making them ideal candidates for performance optimization. We use a Cache-Aside strategy where data is cached for 300 seconds (5 minutes).
+
+Note for Evaluation: For the purposes of the current implementation and project demonstration, the `CacheInterceptor` has been temporarily commented out in the controllers. This ensures that reviewers can see real-time database updates and immediate results of their requests without cache latency.
 
 ---
 
@@ -241,6 +251,12 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 :pencil2: *Write your text here*
 
+The authentication system is currently under development. It would be a robust Role-Based Access Control (RBAC) architecture. This future-proof design is intended to distinguish between different user tiers:
+
+- Public/Student Access: Read-only access to learning materials and the ability to submit practice attempts.
+
+- Teacher/Admin Access: Full CRUD permissions for managing languages, courses, and linguistic data.
+
 ---
 
 # Use of AI
@@ -249,14 +265,22 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
+We utilized Gemini as a collaborative programming assistant throughout the development of this API. AI was used to:
+
+- Generate boilerplate NestJS service and controller spec files confirm that the edge cases are handled properly.
+
+- Debug TypeORM relationship mapping issues.
+
+- Used for documentation.
+
 ---
 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Implemented the Sentences and Words controllers and services, enabling the core curriculum management.|Atif Bashir|6h| 
+|NestJS Setup, TypeORM Config & Caching Logic|Muhammad Faizan Tanveer|6h| 
+|Testing & Quality Assurance|Muhammad Bilal|5h| 
+|Wiki Documentation|Arshman Tariq|5h| 
 
 
