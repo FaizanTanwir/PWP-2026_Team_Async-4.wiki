@@ -56,8 +56,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+|Languages       |/languages              |Manage target/source languages                      |GET, POST, PATCH, DELETE                      |Yes             |
+|Courses       |/courses              |Collections of units for a language                      |GET, POST, PATCH, DELETE                      |Yes             |
+|Units       |/units              |Chapters within a course                      |GET, POST, PATCH, DELETE                      |Yes             |
+|Sentences       |/sentences              |Learning material (Target/Source text)                      |GET, POST, PATCH, DELETE                      |Yes             |
+|Words       |/words              |Dictionary terms and lemmas                      |GET, POST, PATCH, DELETE                      |Yes             |
+|Attempts       |/attempts              |User speech recognition results/scores                      |GET, POST, DELETE                      |Yes             |
 
 ---
 
