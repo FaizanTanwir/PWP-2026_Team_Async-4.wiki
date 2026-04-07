@@ -56,13 +56,22 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Languages       |/languages              |Manage target/source languages                      |GET, POST, PATCH, DELETE                      |Yes             |
-|Courses       |/courses              |Collections of units for a language                      |GET, POST, PATCH, DELETE                      |Yes             |
-|Units       |/units              |Chapters within a course                      |GET, POST, PATCH, DELETE                      |Yes             |
-|Sentences       |/sentences              |Learning material (Target/Source text)                      |GET, POST, PATCH, DELETE                      |Yes             |
-|Words       |/words              |Dictionary terms and lemmas                      |GET, POST, PATCH, DELETE                      |Yes             |
-|Attempts       |/attempts              |User speech recognition results/scores                      |GET, POST, DELETE                      |Yes             |
+|**Languages**|`/languages`|Manage target/source languages|`GET`, `POST`, `PATCH`, `DELETE`|Yes|
+|**Courses**|`/courses`|Collections of units for a language|`GET`, `POST`, `PATCH`, `DELETE`|Yes|
+|**Units**|`/units`|Chapters within a course|`GET`, `POST`, `PATCH`, `DELETE`|Yes|
+|**Sentences**|`/sentences`|Learning material (Target/Source text)|`GET`, `POST`, `PATCH`, `DELETE`|Yes|
+|**Words**|`/words`|Dictionary terms and lemmas|`GET`, `POST`, `PATCH`, `DELETE`                      |Yes|
+|**Attempts**|`/attempts`|User speech recognition results/scores|`GET`, `POST`, `DELETE`|Yes|
 
+### Hierarchical Resource Map 
+
+|Endpoint| Method | Description |
+|-------- | ------- |  ------- |
+|`/languages/:id/courses`| `GET`, `POST`    | Access all learning paths belonging to a specific language.|
+| `/courses/:id/units` | `GET`, `POST`| Access thematic units/chapters within a specific course.|
+| `/units/:id/sentences` | `GET`, `POST`| Access all practice sentences belonging to a specific unit.|
+| `/units/:id/words` | `GET`, `POST`| Access all words belonging to a specific unit.|
+| `/sentences/:id/attempts` | `GET`, `POST`| Access all user speech attempts for a specific sentence.|
 ---
 
 ## Basic implementation
@@ -195,6 +204,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 :pencil2: *Write your text here*
 
 The API utilizes NestJS Pipes (specifically `ParseIntPipe`) as URL converters for every :id parameter. This ensures that incoming string segments from the URL are automatically validated and cast to Number types before reaching the controller.
+
 ---
 
 ### Schema Validation
@@ -213,6 +223,7 @@ Write a short description of your JSON schemas, including key decision making fo
 :pencil2: *Write your text here*
 
 We implemented schema validation using `class-validator` and `class-transformer` within our DTOs (Data Transfer Objects). For instance, in `CreateAttemptDto`, we enforce that `score` must be a number between 0-100 and `audio_url` must be a valid string. This ensures that only semantically correct data enters our system, maintaining high code quality and preventing database corruption.
+
 ---
 
 ### Caching
@@ -230,9 +241,13 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 :pencil2: *Write your text here*
 
-Caching is implemented on the `GET` `/languages` resource using cache-manager. These resources are 'read-heavy' and change infrequently, making them ideal candidates for performance optimization. We use a Cache-Aside strategy where data is cached for 300 seconds (5 minutes).
+We implemented a Selective Caching Strategy using the NestJS `CacheModule`.
 
-Note for Evaluation: For the purposes of the current implementation and project demonstration, the `CacheInterceptor` has been temporarily commented out in the controllers. This ensures that reviewers can see real-time database updates and immediate results of their requests without cache latency.
+##### Justification:
+- **`/languages` (Cached - 300s):** This is a static collection. New languages are rarely added, making this a good resource to cache.
+- **`/courses` & `/units` (Not Cached):** These resources are currently under active development. We have bypassed caching here to ensure that as teachers build the curriculum, the "Current State" is always visible without stale data issues.
+- **`/sentences` (Not Cached):** Because posting a sentence triggers an external AI translation (LibreTranslate), the result is dynamic and unique. Caching here could lead to "Race Conditions" where the user sees a previous translation instead of the one currently being processed.
+- **`/attempts` (Never Cached):** These are "Write-Heavy" resources. Every request is a unique user recording. Caching would provide 0% hit-rate and only waste server memory.
 
 ---
 
