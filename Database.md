@@ -1,7 +1,7 @@
-# Important information for Deadline 2
+# Important information for Deadline 1
 
 
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 2** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
+:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 1** *(see course information at [Lovelace](http://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/))*
 
 ---
 <details>
@@ -10,24 +10,16 @@
 </summary>
 
 <bloquote>
-In this section students must design and implement the database structure (mainly the data model).
+This chapter must provide a good overview of the Web API that your group is going to develop during the course, and some insight into the (imaginary) microservice architecture it will be a part of. You should not focus in implementation aspects such as database structure,  interfaces or the request/responses formats. We recommend that you look into existing APIs (see Related work below) before writing the description for your own API.
 
-In this section you must implement:
-<ul>
-<li>The database table structure.</li>
-<li>The data models (ORM)</li>
-<li>Data models access methods (if needed)</li>
-<li>Populating the database using the models you have created</li>
-<ul>
-</bloquote>
-<strong>In this section you should aim for a high quality small implementation instead of implementing a lot of features containing bugs and lack of proper documentation.</strong>
-<h3>SECTION GOALS:</h3>
+<h3>Chapter GOALS:</h3>
 <ol>
-<li>Understand database basics</li>
-<li>Understand how to use ORM to create database schema and populate a database</li>
-<li>Setup and configure database</li>
-<li>Implement database backend</li>
+<li>Understand what is an API</li>
+<li>Describe the project topic API</li>
+<li>Describe how the API would be used as part of a larger architecture</li>
 </ol>
+</bloquote>
+
 </details>
 
 ---
@@ -38,38 +30,29 @@ In this section you must implement:
 </summary>
 
 <bloquote>
-You can get a maximum of 5 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
+You can get a maximum of 5 points after completing this Chapter. More detailed evaluation is provided in the evaluation sheet in Lovelace.
 </bloquote>
 
 </details>
 
 ---
 
-# Database design and implementation
-
-## Database design
+# RESTful API description
+## Overview
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
 <bloquote>
-Describe your database. The documentation must include:
-<ul>
-<li>A name and a short description of each database model. Describe in one or two sentences what the model represents.</li>
-<li>An enumeration of the attributes (columns) of each model. Each attribute must include:
-	<ul>
-		<li>Its type and restrictions (values that can take)</li>
-		<li>A short description of the attribute whenever the name is not explicit enough. E.g. If you are describing the users of a "forum", it is not necessary to explain the attributes "name", "surname" or "address" </li>because their meanings are obvious.
-		<li>Characteristics of this attribute (e.g. if it is unique, if it contains default values)</li>
-	</ul>
-</li>
-<li>Connection with other models (primary keys and foreign keys)</li>
-<li>Other keys</li>
-</ul>
-You can use the table skeleton provided below
 
-For this section you can use a visual tool to generate a diagram. Be sure that the digram contains all the information provided in the models. Some tools you can use include: <a href="https://www.dbdesigner.net/">https://dbdesigner.net/</a>, <a href="https://www.lucidchart.com/pages/tour/ER_diagram_tool">https://www.lucidchart.com/pages/tour/ER_diagram_tool</a>, <a href="https://dbdiffo.com/">https://dbdiffo.com/</a>
+Describe the API you are going to implement. Also describe the larger imaginary architecture that would exist around that API - while you do not need to implement these other components, they will be helpful in imagining context for your API. Your API will be a component that stores, and offers an interface to, some important data in the larger ecosystem. Think about a larger system, and then take out one key piece to examine - this will be your API.
+
+Describe the API briefly and comment what is the main functionality that it exposes. Focus in the API not in any specific application that is using this API. Take into account that in the end, a Web API is an encapsulated functionality as well as the interface to access that functionality. Remember that your API is just one part of a larger machine. It does not need to do everything. There will be other components in the system to do those things. This course focuses on creating a small API in detail - thinking too big from the start will drown you in work later. 
+
+A really short version of an overview for the RESTful Web API could be: 
+
+<em>“The discussion forum Web API offers different functionalities to structure non-real-time conversations among the people of a group about topics they are interested in certain topic. Messages are grouped in Threads, that at the same time are grouped in Topics. The messages are accessible to anyone, but posts can only be created by providing credentials of a registered user [...] This API could exist as part of an online learning environment system where it is responsible for offering discussion forum features that can be included in other components of the learning environment. For example, a programming task (managed by a different component) can include its own discussion board managed by the discussion forum API[...]“</em>
 
 </bloquote>
 
@@ -77,138 +60,43 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
+:pencil2: *Write your description here*
 
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-|||||||
+### 1.1 Motivation
+In the current digital landscape, language learning platforms like Duolingo offer rigid, pre-defined curricula that often fails to cater to the specific linguistic needs of minority language speakers (e.g., Urdu speakers learning Finnish). Educators and advanced learners require a programmable way to generate structured, context-rich learning materials from raw, everyday sentences.
+Async-Linguist addresses this gap by providing a RESTful API that automates the transition from a simple string of text to a complex pedagogical hierarchy. By integrating automated translation and high-fidelity transcription, the API allows for the dynamic creation of verified vocabulary lists, pronunciation guides, and interactive exercises, effectively "programming" a personalised path to fluency.
 
-## Language Table
-### Description
-The Language model stores supported languages in the system. It is used to define which languages are used in courses. 
+### 1.2 System Context
+The Async-Linguist is not a standalone application but a distributed system. It serves as the bridge between three distinct layers:
+The Database layer: A PostgreSQL database that maintains and stores resources like languages, courses etc.
+The Consumer Layer (Human Client): A web-based dashboard where admins build courses and students interact with learning resources.
+The Processing Layer (Machine Services): Two specialized auxiliary services running in Docker containers:
+LibreTranslate Service: Used for the initial machine translation and tokenization of sentences into discrete words.
+Transcription Service (Whisper): Used to convert student voice recordings into text for pronunciation assessment and to generate initial audio resources for vocabulary.
 
-|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
-|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto increment|—|
-|name|VARCHAR(100)|NOT NULL|Full language name|Unique|—|
-|code|VARCHAR(10)|NOT NULL|ISO short code (example: en, fi)|Unique|—|
-||||||
-||||||
-||||||
-
-## Course Table
-### Description
-The Course model represents a learning course. Each course connects a source language and a target language.
-
-|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
-|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto-inc|—|
-|title|VARCHAR(255)|NOT NULL|Course title|—|—|
-|source_language_id|Integer|NOT NULL|Source language of course|Foreign Key|Language.id (RESTRICT)|
-|target_language_id|Integer|NOT NULL|Target language of course|Foreign Key|Language.id (RESTRICT)|
-||||||
-||||||
-||||||
-
-## Unit Table
-### Description
-Organizes learning content into thematic topics (Greetings, Travel, etc.).
-We simplified the "Section -> Chapter -> Task" hierarchy into a unified Unit entity to reduce database complexity while maintaining the same pedagogical structure.
-
-|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
-|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto-inc|—|
-|title|VARCHAR(255)|NOT NULL|Unit name|—|—|
-|course_id|Integer|NOT NULL|Associated course|Foreign Key|Course.id (CASCADE)|
-||||||
-||||||
-||||||
-
-## Sentence Table
-### Description
-Stores the core study material including target text and its translation.
-
-|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
-|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto-inc|—|
-|text_target|TEXT|NOT NULL|Sentence in Finnish|—|—|
-|text_source|TEXT|NOT NULL|Sentence in English|—|—|
-|unit_id|Integer|NOT NULL|Parent unit|Foreign Key|Unit.id (CASCADE)|
-||||||
-||||||
-||||||
-## Word Table
-### Description
-Stores individual vocabulary tokens and their dictionary forms.
-|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
-|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto-inc|—|
-|term|VARCHAR(255)|NOT NULL|Word as it appears|—|—|
-|lemma|VARCHAR(255)|NULLABLE|Dictionary/Root form|—|—|
-|translation|VARCHAR(255)|NULLABLE|Word-level translation|—|—|
-||||||
-||||||
-
-## SentenceWord Table
-### Description
-The SentenceWord model connects sentences and words. It allows one sentence to contain multiple words and one word to appear in multiple sentences.
-|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
-|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|sentence_id|Integer|NOT NULL|Linked sentence|Composite PK, FK|Sentence.id (CASCADE)|
-|word_id|Integer|NOT NULL|Linked word|Composite PK, FK|Word.id (CASCADE)|
-||||||
-||||||
-||||||
-
-## Attempt Table
-### Description
-The Attempt model stores pronunciation attempts made for sentences. It includes speech transcription and scoring information.
-|**Name**|**Type**|**Restrictions**|**Description**|**Characteristics**|**Relations**|
-|:------:|:------:|:--------------:|:-------------:|:-----------------:|:--------:|
-|id|Integer|NOT NULL|Unique identifier|Primary Key, Auto-inc|—|
-|audio_url|TEXT|NOT NULL|Path to audio file|—|—|
-|score|FLOAT|DEFAULT 0|Accuracy score|—|—|
-|sentence_id|Integer|NOT NULL|Sentence practiced|FK|Sentence.id (CASCADE)|
-|created_at|TIMESTAMP|NOT NULL|Time of attempt|Default: NOW|—|
-||||||
-||||||
-||||||
-
-
-:pencil2: *Do not forget to include a diagram presenting the relations*
-
-<img width="1067" height="694" alt="er-diagram-aysnc-linguist_1" src="https://github.com/user-attachments/assets/02f8a341-b195-497c-9efb-b2979f73c3db" />
-
-
+### 1.3 The API as a First-Class Citizen
+The system is designed with an API-first approach. While the web app is the primary consumer, the API is designed to be fully addressable by any machine-to-machine client. For instance, an automated script could "feed" the API thousands of sentences via the /sentences endpoint, and the API would coordinate with its auxiliary services to build an entire course library without human intervention. This separation ensures that the business logic (learning paths and user progress) remains independent of the specific translation or transcription technologies used.
 
 ---
 
-## Database implementation
+
+## Main concepts and relations
 <details>
 <summary>
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
 <bloquote>
-<strong>The code repository must contain: </strong>
-<ol>
-<li>The ORM models and functions</li>
-<li>A <var>.sql dump</var> (or similar data structure) of a database or the <var>.db file</var> (if you are using SQlite). The provided document must contain enough information to replicate your database. You must provide a populated database in order to test your models.</li>
-<li>The scripts used to generate your database (if any)</li>
+<strong>Identify and define</strong> the <strong>main concepts</strong> and describe the <strong>relations</strong> among them textually. Roughly, a concept is a real-world entity that is expected to be of interest to users or other services. This section will be a guideline for choosing your resources to implement in Deadline 3. Students should remember that some of the concepts might not be a resource by themselves, but just a part of it (resource property). In this section, students should not describe the RESTful resources, but identify which are the main ideas of the API. Do not forget to include the relations among the concepts.
 
-<li>A README.md file containing:
-	<ul>
-		<li>All dependencies (external libraries) and how to install them</li>
-		<li>Define database (MySQL, SQLite, MariaDB, MongoDB...) and version utilized</li>
-		<li>Instructions how to setup the database framework and external libraries you might have used, or a link where it is clearly explained. </li>
-		<li>Instructions on how to setup and populate the database.</li>
-	</ul>
-</li>
-<li> If you are using python a `requirements.txt` with the dependencies</li>
-</ol>
+A description of the main concepts for the Forum API could be: 
+
+<em>"The API permits users send messages. The forum contains a list of categories and a list of users. Each category specifies a name, a description and a thread. A thread is [...]The forum may contain 0 or more categories… Each category may have 0 or more threads… Users can write and read messages to a forum thread. A user has a profile, basic information, activity information (stores, for instance, all the messages sent by a user, the messages marked as favorites). [...]The user history contains information of the last 30 messages sent by the user.[…]"</em>
+
+Include a diagram which shows the relations among concepts.
+
+This section is important because it outlines the concepts that you will later implement. In particular, the diagram defined here will follow you throughout the project report and you will be adding more details to it. 
+
 
 </bloquote>
 
@@ -216,7 +104,159 @@ The Attempt model stores pronunciation attempts made for sentences. It includes 
 
 ---
 
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
+:pencil2: *Write your text here and draw the diagram*
+
+The API follows a Resource-Oriented Architecture (ROA), where every entity in the language learning hierarchy is an independent, addressable object. This allows clients to navigate the pedagogical structure through unique URIs.
+
+* **Language:** Represents a linguistic system (e.g., Finnish). It stores metadata such as ISO codes and supported phonemes. It serves as the foundational "anchor" for all curriculum data.
+
+* **Course:** A high-level container representing a specific learning path. It maps the relationship between a Source Language and a Target Language, defining the pedagogical direction.
+
+* **Unit:** A thematic grouping of material (e.g., "At the Airport"). It provides context, titles, and difficulty levels, acting as a parent container for specific learning content.
+
+* **Sentence:** The primary unit of study. It contains the raw string of target text and its translated counterpart. Each sentence is a unique resource that can be independently updated or audited.
+
+* **Word:** A discrete linguistic token (lemma). It stores dictionary forms, parts of speech, and phonetic metadata. Words are decoupled from sentences to allow for "Global" dictionary management.
+
+* **Attempt:** A record of user performance. It holds the state of a specific speech interaction, including the file path to the user's audio and the calculated accuracy score returned by the processing microservice.
+
+
+<img width="1067" height="694" alt="er-diagram-aysnc-linguist_1" src="https://github.com/user-attachments/assets/02f8a341-b195-497c-9efb-b2979f73c3db" />
+
+---
+
+## API consumers
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
+</summary>
+
+
+<bloquote>
+Describe at least one client and one service that could use your Web API. You must explain here what is the functionality provided by the client/service, and how it uses the Web API to implement this functionality. 
+</bloquote>
+
+</details>
+
+---
+
+:pencil2: *Write your text here*
+
+The Async-Linguist is designed for two primary categories of consumers: human educators/students and automated background processes.
+### 3.1 Human-Usable Client: The Web Dashboard
+Imagine you are a teacher wanting to create a specialized "Finnish for Professionals" course. Your journey follows a clear path:
+
+1. **Define Your World:** You begin by registering your target Language and creating a Course. This sets the stage for where all your content will live.
+
+2. **Organize the Curriculum:** You break your course into Units (like "Office Vocabulary" or "Meetings"). The API allows you to name, update, or reorganize these chapters at any time.
+
+3. **Add content:** You add Sentences to your units. The moment you "push" a sentence to the API, it goes to work behind the scenes, automatically translating the text and breaking it down into individual Words for your students to study.
+
+4. **Refine the Details:** If the automatic translation isn't quite right, you use the API to "patch" the specific word or sentence, ensuring your students receive 100% accurate material.
+
+Once the content is ready, the student starts an interactive practice:
+
+1. **Discover Material:** The student views a list of available Courses and picks one.
+
+2. **Interactive Study:** They select a Unit and receive a curated list of Sentences to practice.
+
+3. **The Voice Check:** The student records themselves speaking the Finnish sentence. They "send" this audio to the API's Attempt service.
+
+4. **Instant Feedback:** Within seconds, the API processes the audio and returns a detailed score. The student can see exactly how close their pronunciation was to the target, allowing them to try again and track their progress over time.
+
+#### API Usage:
+| Endpoint    | Method | Purpose |
+| -------- | ------- | ------- |
+| `/languages`  |`GET`, `POST`| List all languages or register a new one into the system. |
+| `/languages/:id`  |`PATCH`, `DELETE`| Update language metadata or remove a language from the registry. |
+| `/courses`  |`GET`, `POST`| View all available learning paths or create a new Course. |
+| `/courses/:id`  |`PATCH`, `DELETE`| Modify course descriptions or remove a course entirely. |
+| `/units`  |`GET`, `POST`| Manage thematic units globally. |
+| `/units/:id`  |`PATCH`, `DELETE`| Modify unit remove entirely. |
+| `/languages/:id/courses`|`GET`| Retrieve all learning paths (Courses) for a specific language. |
+| `/courses/:id/units`    |`GET`| Fetch thematic chapters (e.g., "Dining Out") within a course. |
+| `/units/:id/sentences`    |`GET`| Retrieve the specific practice phrases for a learning module. |
+| `/attempts`    |`POST`| Uploads a student's recorded audio blob for real-time scoring. |
+| `/attempts/:id`    |`GET`| Retrieves the accuracy breakdown and transcription for a specific attempt. |
+| `/sentences`    |`GET`, `POST`| Create new practice phrases or get all sentences |
+| `/sentences/:id`    |`PATCH`, `DELETE`| Update or Delete a sentence |
+| `/words/:id`    | `GET`, `PATCH`, `DELETE`| Retrieve, delete or refine specific vocabulary metadata. |
+
+### 3.2 Machine-to-Machine Service: The Auto-Ingestor & Processor
+A separate Node.js/Python script acts as a machine-to-machine client. Its purpose is to automate the populating of courses without human intervention.
+
+#### API Usage:
+* **Automated Tokenization:** The script sends a raw paragraph via POST to /api/sentences.
+* **Background Processing:** The API receives the sentence and initiates a call to the LibreTranslate auxiliary service.
+* **Resource Creation:** Once the translation is received, the API automatically generates Word and Meaning resources
+
+| Endpoint    | Method | Purpose |
+| -------- | ------- | ------- |
+| `api/languages`  |`GET`| Lists all the languages available on the platform. |
+| `api/courses`  |`GET`| View all available learning paths |
+| `api/courses/:id/units`  |`GET`| Get all units of a specific course |
+| `/api/units/:id/sentences`  |`POST`| Converts a given text into sentences and words and stores in system for a specific unit. |
+| `/api/courses/:id/words`    |`GET`| Retrieve all the words within a specific course. |
+| `/api/units/:id/words`    |`POST`| Retrieve all the words within a specific unit. |
+| `/api/courses/:id/sentences`    |`GET`| Retrieve all the sentences within a specific course. |
+| `/api/units/:id/sentences`    |`GET`| Retrieve all the sentences within a specific course. |
+---
+
+## Related work
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
+</summary>
+
+<bloquote>
+Find at least one API that resembles the functionality provided by yours. Provide a link to the API documentation. Explain in detail the functionality provided by the API. Classify the API according to its type (RPC, CRUD REST, pure REST, hypermedia driven ...) justifying your selection with examples from the API. 
+
+Finally, provide at least one example client that uses this API explaining a bit what it is doing and how it is using the API.
+
+The purpose of this task is to get more familiar with what an API is. This will be helpful in describing your own API. Therefore, it is recommended to do this section after you have decided the topic of your project but before writing your API description.
+</bloquote>
+
+</details>
+
+---
+
+
+
+:pencil2: *Write your text here*
+
+### Classification & Documentation: 
+We analyzed two different approaches to translation services to better understand the spectrum of RESTful design: LibreTranslate (as an auxiliary utility) and Google Cloud Translation v3 (as a high-maturity industry standard).
+
+Our project utilizes the[ LibreTranslate API](https://docs.libretranslate.com/guides/installation/) as an auxiliary service. We classify this as partially "Resource-based REST" service.
+
+#### Case Study 1: Google Cloud Translation (Pure REST)
+**Documentation:** [Google Cloud Translation API v3](https://docs.cloud.google.com/translate/docs/reference/rest)
+
+**Classification:** Pure REST.
+
+**Justification:** Resource-Oriented as it avoids "action" URLs. Instead of `/translate`, it uses paths like `projects/{id}/locations/{id}/glossaries`. A "Glossary" is a noun, not a verb.
+
+1. **Full Method Suite:** It utilizes the full semantic range of HTTP. It uses POST to create a glossary, GET to view it, PATCH to update specific metadata, and DELETE to remove it.
+
+2. **Standardized Status Codes:** It relies on HTTP codes (e.g., 429 Too Many Requests, 404 Not Found) to communicate state.
+
+#### Case Study 2: LibreTranslate
+**Documentation:** [LibreTranslate API](https://docs.libretranslate.com/guides/installation/)
+
+**Classification:** Partially REST
+
+**Justification:**
+
+1. **Endpoint-Centric:** t follows some REST patterns, it is more "task-oriented." For example, the primary interaction is `POST` `/translate`. This is an Endpoint, as "Translate" is an action/verb.
+
+2. **Limited Methods:** It primarily uses `GET` and `POST`. It lacks the granular resource management (like `PATCH` or `DELETE`) because it treats translation as a transient calculation rather than a persistent resource.
+
+### Example Client: 
+
+A notable client that uses this API is the LibreTranslater Android App (available on F-Droid).
+
+* How it interacts: The app acts as a human-usable interface. When a user types a sentence, the app sends a POST request to a LibreTranslate instance.
+* What it offers: It provides users with a private and offline translation tool.
 
 ---
 
@@ -226,18 +266,16 @@ The Attempt model stores pronunciation attempts made for sentences. It includes 
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
+During this deliverable, we utilized AI tools (Gemini) for initial brainstorming and to refine our concept. We used these tools to validate our project's resource hierarchy. We used AI to improve the linguistic quality of our final report, making sure the writing style remains formal and professional.
 
-- AI is used for refining the documentation and keeping it clear enough to follow.
-- Debugging Docker networking issues between the API and PostgreSQL
-- Creating the setup document (i.e `README.md`) file for the project
-- Debugging typescript related issues
 ---
 
-# Resources allocation 
+
+# Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Designed the relational schema, created the Crow's Foot ERD, and optimized table normalization.|Arshman Tariq|4h| 
-|Set up Docker Compose, configured PostgreSQL 15 / pgAdmin services, and managed environment variables.|Muhammad Bilal|5h| 
-|Created entities with TypeScript decorators, implemented explicit ON DELETE constraints, and managed composite keys.|Muhammad Faizan Tanveer|5h| 
-|Developed the migration strategy, the automated seeding script, the SQL dump, and the technical README.md.|Atif Bashir|4h| 
+|Wiki Setup & Git Configuration|Muhammad Faizan Tanveer|3.5 hours| 
+|System Architecture, Diagrams, Requirement Analysis|Atif Bashir|4 hours| 
+|API Design & ROA Documentation|Arshman Tariq|4 hours| 
+|Related Work & Requirements Analysis|Muhammad Bilal|3 hours| 
 |||| 
