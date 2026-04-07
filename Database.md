@@ -227,8 +227,6 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ### Classification & Documentation: 
 We analyzed two different approaches to translation services to better understand the spectrum of RESTful design: LibreTranslate (as an auxiliary utility) and Google Cloud Translation v3 (as a high-maturity industry standard).
 
-Our project utilizes the[ LibreTranslate API](https://docs.libretranslate.com/guides/installation/) as an auxiliary service. We classify this as partially "Resource-based REST" service.
-
 #### Case Study 1: Google Cloud Translation (Pure REST)
 **Documentation:** [Google Cloud Translation API v3](https://docs.cloud.google.com/translate/docs/reference/rest)
 
