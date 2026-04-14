@@ -166,6 +166,8 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 :pencil: *Do not need to write anything here. Deploy your API and include all necessary files in the repository*
 
+https://bac7-37-16-98-2.ngrok-free.app
+
 ---
 
 # Use of AI
