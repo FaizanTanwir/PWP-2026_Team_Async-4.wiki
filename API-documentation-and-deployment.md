@@ -70,6 +70,7 @@ For all resources you must cover:
 
 :pencil2: <em>Put the link to your API documentation here</em>
 
+https://bac7-37-16-98-2.ngrok-free.app/api/docs
 
 ---
 
@@ -97,6 +98,8 @@ You must provide an architecture diagram of the system ready for production depl
 
 :pencil2: *Add your diagram here*
 
+<img width="506" alt="diagram" src="https://i.ibb.co/tM0FP8WR/architecture-diagram.png" />
+
 ---
 
 ### Tools description
@@ -116,6 +119,18 @@ List all components you are using and a description of the role and functionalit
 ---
 
 :pencil2: *Add your text here*
+
+|**Component** | **Role**|**Necessity**|**Alternatives**|
+|:------: |:----------:|:----------------:|:----------------:|
+|NestJS|Backend Framework|Essential for creating a scalable, maintainable, and typed API using TypeScript.|Express.js, Laravel|
+|PostgreSQL|Relational Database|Necessary for handling complex relationships between data (e.g., Sentences linked to Words).|MySQL|
+|TypeORM|Object-Relational Mapper|Simplifies database interactions|Write sql queries in code|
+|Passport & JWT|Authentication Layer|Crucial for user privacy and ensuring that students can only access their own practice history.|OAuth, Firebase Auth|
+|LibreTranslate|Translation Service|generates the dictionary from raw sentences automatically.|Google Translate API, OpenAI|
+|Swagger (OpenAPI)|Documentation & Testing|Allows the frontend team to test endpoints without writing code and provides a "live" manual.|Postman|
+|Ngrok|Secure Tunneling|Allows remote team members to test the API running on a local Kali Linux machine without deployment.|Cloudflare or university resources|
+|Class-Validator / Transformer|Data Validation|Prevents corrupted or malicious data from entering the database|Manual if/else checks|
+|Docker & Docker Compose|Containerization Platform|It ensures the PostgreSQL database and LibreTranslate API are identical across all 4 developers' machines,|Kubernetes or local installation, VMs|
 
 ---
 
@@ -159,12 +174,15 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
+AI was used for documentation and improving the textual clarity of the documentation. It was also used to have personalized learning while working with docker. Different docker concepts (like volumes) were explained by the AI to help us better understand it. Issues related with ports in docker were solved with the help of AI. It was also used to enhance our api documentation.
+
 ---
 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Core Backend, JWT authentication, api documentation|Atif Bashir|14h| 
+|Auxiliary Service, automated word breakdown, LibreTranslate|Muhammad Faizan Tanveer|12h| 
+|Deployment, Ngrok setup, dockerization|Muhammad Bilal|15h| 
+|Frontend development, UI/UX, documentation, QA|Arshman Tariq|12h| 
+
