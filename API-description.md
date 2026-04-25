@@ -80,10 +80,10 @@ The Async-Linguist is not a standalone application but a distributed system. It 
 
 ### 1.3 The API workflow
 
-The API is not just a data store; it is a Processing Engine. When teacher submits a sentence in a base language (e.g English), the API consults the translation service and returns a structured JSON object containing the target translation and a breakdown of all the constituent words. This allows a "Human-in-the-loop" workflow.
+The API is not just a data store; it is a Processing Engine. When teacher submits a sentence in a base language (e.g English), the API consults the translation service and returns a structured JSON object containing the target translation and a breakdown of all the constituent words. This allows a "Human-in-the-loop" workflow.<br />
 
-**Machine Suggestion:** The API provides a "best-guess" translation and word-mapping.
-**Human Verification:** The teacher proofreads and saves the result to a Course Unit.
+**Machine Suggestion:** The API provides a "best-guess" translation and word-mapping.<br />
+**Human Verification:** The teacher proofreads and saves the result to a Course Unit.<br />
 **Dynamic Quiz Generation:** The API later uses this verified data to serve various exercise types to the student client, ensuring that the business logic (pedagogical generation) remains centralized and independent of the frontend.
 
 ---
