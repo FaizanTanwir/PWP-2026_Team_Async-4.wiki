@@ -78,8 +78,7 @@ The Async-Linguist is not a standalone application but a distributed system. It 
 &nbsp;&nbsp;&nbsp;&nbsp;- LibreTranslate Service: Used for the initial machine translation and tokenization of sentences into discrete words. <br />
 &nbsp;&nbsp;&nbsp;&nbsp;- Note on Transcription Service (Whisper): Used to convert student voice recordings into text for pronunciation assessment and to generate initial audio resources for vocabulary. While high-fidelity transcription (Whisper) was initially considered, it was removed from the current scope due to the high computational resources required to host private instances and the associated costs of third-party managed services. We have prioritized free, open-source auxiliary services to ensure the project remains sustainable and self-hosted.
 
-### 1.3 The API as a First-Class Citizen
-The system is designed with an API-first approach. While the web app is the primary consumer, the API is designed to be fully addressable by any machine-to-machine client. For instance, an automated script could "feed" the API thousands of sentences via the /sentences endpoint, and the API would coordinate with its auxiliary services to build an entire course library without human intervention. This separation ensures that the business logic (learning paths and user progress) remains independent of the specific translation or transcription technologies used.
+### 1.3 The API workflow
 
 The API is not just a data store; it is a Processing Engine. When teacher submits a sentence in a base language (e.g English), the API consults the translation service and returns a structured JSON object containing the target translation and a breakdown of all the constituent words. This allows a "Human-in-the-loop" workflow.
 
