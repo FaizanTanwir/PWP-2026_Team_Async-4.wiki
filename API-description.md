@@ -64,18 +64,28 @@ A really short version of an overview for the RESTful Web API could be:
 
 ### 1.1 Motivation
 In the current digital landscape, language learning platforms like Duolingo offer rigid, pre-defined curricula that often fail to cater to the specific linguistic needs of minority language speakers (e.g., Urdu speakers learning Finnish). Educators and advanced learners require a programmable way to generate structured, context-rich learning materials from raw, everyday sentences.
-Async-Linguist addresses this gap by providing a RESTful API that automates the transition from a simple string of text to a complex pedagogical hierarchy. By integrating automated translation and high-fidelity transcription, the API allows for the dynamic creation of verified vocabulary lists, pronunciation guides, and interactive exercises, effectively "programming" a personalised path to fluency.
+
+Async-Linguist addresses this gap by providing a RESTful API that automates the transition from a simple string of text to a complex pedagogical hierarchy.By integrating automated translation and tokenization, the API allows educators to "program" a personalized path to fluency. Innovation lies in Dynamic Testing: rather than static quizzes, the API generates unique Multiple Choice Questions (MCQs), Fill-in-the-blanks, and Jumbled Sentence exercises every time a student practices, ensuring true linguistic comprehension rather than rote memorization.
 
 ### 1.2 System Context
 The Async-Linguist is not a standalone application but a distributed system. It serves as the bridge between three distinct layers:
-The Database layer: A PostgreSQL database that maintains stores resources like languages, courses etc.
-The Consumer Layer (Human Client): A web-based dashboard where admins build courses and students interact with learning resources.
-The Processing Layer (Machine Services): Two specialized auxiliary services running in Docker containers:
-LibreTranslate Service: Used for the initial machine translation and tokenization of sentences into discrete words.
-Transcription Service (Whisper): Used to convert student voice recordings into text for pronunciation assessment and to generate initial audio resources for vocabulary.
+
+* **The Database layer:** A MySQL database (managed via Laravel Eloquent) that maintains stores resources like Languages, Courses, Units, Sentences, and Words.
+
+* **The Consumer Layer (Human Client):** A Vue.js dashboard where teachers build courses by adding sentences, and students engage with dynamically generated practice sessions.
+
+* **The Processing Layer (Machine Services):** A specialized auxiliary services running in Docker containers: <br />
+&nbsp;&nbsp;&nbsp;&nbsp;- LibreTranslate Service: Used for the initial machine translation and tokenization of sentences into discrete words. <br />
+&nbsp;&nbsp;&nbsp;&nbsp;- Note on Transcription Service (Whisper): Used to convert student voice recordings into text for pronunciation assessment and to generate initial audio resources for vocabulary. While high-fidelity transcription (Whisper) was initially considered, it was removed from the current scope due to the high computational resources required to host private instances and the associated costs of third-party managed services. We have prioritized free, open-source auxiliary services to ensure the project remains sustainable and self-hosted.
 
 ### 1.3 The API as a First-Class Citizen
 The system is designed with an API-first approach. While the web app is the primary consumer, the API is designed to be fully addressable by any machine-to-machine client. For instance, an automated script could "feed" the API thousands of sentences via the /sentences endpoint, and the API would coordinate with its auxiliary services to build an entire course library without human intervention. This separation ensures that the business logic (learning paths and user progress) remains independent of the specific translation or transcription technologies used.
+
+The API is not just a data store; it is a Processing Engine. When teacher submits a sentence in a base language (e.g English), the API consults the translation service and returns a structured JSON object containing the target translation and a breakdown of all the constituent words. This allows a "Human-in-the-loop" workflow.
+
+**Machine Suggestion:** The API provides a "best-guess" translation and word-mapping.
+**Human Verification:** The teacher proofreads and saves the result to a Course Unit.
+**Dynamic Quiz Generation:** The API later uses this verified data to serve various exercise types to the student client, ensuring that the business logic (pedagogical generation) remains centralized and independent of the frontend.
 
 ---
 
