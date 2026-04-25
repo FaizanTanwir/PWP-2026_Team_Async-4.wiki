@@ -173,22 +173,37 @@ Describe at least one client and one service that could use your Web API. You mu
 
 :pencil2: *Write your text here*
 
-The Async-Linguist is designed for two primary categories of consumers: human educators/students and automated background processes.
-### 3.1 Human-Usable Client: The Web Dashboard
-The primary human-driven client is a React-based Web Application. Its purpose is to provide a graphical interface for course administration and interactive learning.
+The Async-Linguist API is built to be "headless," meaning it serves both rich user interfaces and automated background processors with equal efficiency. Below are the two primary consumers of the ecosystem.
+
+
+### 3.1 Human-Centric Client: The web Dashboard
+This is a modern Single Page Application (SPA) built with Vue.js 3 (Composition API), Pinia for state management, and Tailwind CSS. It serves as a dual-mode interface designed for user engagement and streamlined content management.
+
+**The Content Architect (Teacher):** Provides a "Smart Editor" where teachers can input English sentences and receive real-time, machine-assisted translations and word mappings for verification.
+
+**The Learner (Student):** A dynamic practice hub that consumes API-generated challenges. Instead of static content, it provides an "Infinite Practice" loop where questions are generated on-the-fly to test true comprehension.
+
 
 #### API Usage:
-* Content Management: Admins use POST, PUT, and DELETE on /courses, /sections, and /chapters to build the curriculum.
-* Interactive Learning: Students use GET to retrieve a list of Tasks for a specific Chapter.
-* Pronunciation Feedback: When a student records their voice, the client sends a POST request to /api/attempts with the audio blob. The client then waits for the results to show the student their accuracy score.
+**Curriculum Management:** The dashboard uses `POST /api/units` and `POST /api/sentences` to build the pedagogical hierarchy. It leverages the **Laravel Sanctum** authentication layer to ensure that only users with the `teacher` role (managed via Spatie) can access these destructive methods.
 
-### 3.2 Machine-to-Machine Service: The Auto-Ingestor & Processor
-A separate Node.js/Python script acts as a machine-to-machine client. Its purpose is to automate the populating of courses without human intervention.
+**Dynamic Practice Engine:** When a student enters "Practice Mode," the client calls `GET /api/units/{id}/practice`. The API responds with a structured JSON object containing a variety of question types (e.g., scramble, mcq, fill-in-the-blank). The Vue client dynamically mounts components based on the `type` field in the response.
 
-#### API Usage:
-* Automated Tokenization: The script sends a raw paragraph via POST to /api/sentences.
-* Background Processing: The API receives the sentence and initiates a call to the LibreTranslate auxiliary service.
-* Resource Creation: Once the translation is received, the API automatically generates Word and Meaning resources
+**Performance Tracking:** Upon completion of a challenge, the client sends a `POST /api/submissions`. The API validates the answer on the server side and stores the result, which the Vue dashboard then displays in a "Progress Analytics" view.
+
+### 3.2 Machine-to-Machine Service: The "Bulk Ingestor"
+We decided to have a separate Node.js/Python script to act as a machine-to-machine client. Its purpose is to automate the populating of courses without human intervention.
+
+**Design Justification: Evolution from External Script to API-Integrated Service** <br />
+
+Initially, the team planned to use a separate external script (Node.js/Python) to handle bulk data. However, during the development of the Laravel-Vue ecosystem, we made the strategic decision to integrate this functionality directly into the Web API as an asynchronous service. Our thought process was driven by three key factors:
+
+**Unified Business Logic:** By moving the ingestor into the API, we ensure that every sentence—whether added by a teacher through the Vue dashboard or via a bulk file upload, passes through the exact same validation and linguistic processing rules. This prevents "data drift" where a script might save data differently than the web app.
+
+**Security and Centralized Auth:** An external script requires its own set of credentials and separate maintenance. By using an API endpoint (`/api/units/{id}/ingest`), the Bulk Ingestor inherits our existing Laravel Sanctum security and Spatie RBAC (Role-Based Access Control) logic, ensuring that only authorized educators can perform mass imports.
+
+**Infrastructure Efficiency:** Utilizing Laravel Queues allows the system to remain responsive. Instead of a script hogging external network bandwidth with thousands of small HTTP requests, a single file upload triggers a localized background process. This is significantly more resource-efficient and easier to monitor through a single server log.
+
 ---
 
 ## Related work
