@@ -229,19 +229,31 @@ The purpose of this task is to get more familiar with what an API is. This will 
 :pencil2: *Write your text here*
 
 ### Classification & Documentation: 
-Our project utilizes the[ LibreTranslate API](https://docs.libretranslate.com/guides/installation/) as an auxiliary service. We classify this as a "Resource-based REST" service. It treats translation requests as resources.
+
+We have selected the [LibreTranslate API](https://docs.libretranslate.com/guides/installation/) as a representative API for comparison. LibreTranslate is an open-source machine translation API.
+
+**Classification: We classify this API as a REST-RPC Hybrid.**
+
+While it uses HTTP as a transport layer, it does not achieve the level of "Pure REST" (Level 3 on the Richardson Maturity Model) because it lacks hypermedia controls (HATEOAS). It is primarily a Resource-oriented RPC because its main functionality is centered around an "action" (translating) rather than the manipulation of long-lived stateful resources.
 
 ### Justification with Examples:
-* Uniform Interface: It uses standard HTTP methods, such as POST /translate, where the client sends a JSON body and receives a JSON response.
-* Statelessness: Each request contains all the information needed (text, source language, target language). Each request is processed independently.
-* Resource Addressability: We can access specific resources like /languages to get a list of supported translation models.
+We analyze the API against the constraints of the REST architectural style:
 
-### Example Client: 
+**Endpoint Structure (Resource vs. Action):** In a Pure REST API, endpoints should represent nouns (resources). LibreTranslate uses `/translate`. In a strict REST sense, "translate" is a verb/action (RPC style). A pure RESTful approach might have looked like `POST /translations` to create a "Translation Resource," but LibreTranslate treats it as a functional call.
+
+**Uniform Interface (Limited):** The API utilizes a limited set of standard HTTP methods. It primarily uses POST for the translation logic and `GET` for fetching supported languages (`GET /languages`). It does not utilize the full suite of HTTP verbs (like `PUT` or `PATCH`) because the data it handles is ephemeral; there is no "resource" stored on the server to update or delete.
+
+**Statelessness:** The API adheres strictly to the REST constraint of statelessness. Every request—such as a `POST` to `/translate`—must contain all the necessary metadata (API key, source text, target language code). The server does not "remember" previous translations from the same user session.
+
+Resource Addressability: The API identifies some stable resources, such as `/languages` or `/frontend/settings`. These are addressable nouns that return the current state of the system's capabilities, following the CRUD REST pattern for read-only data.
+
+### Example Client: LibreTranslater (Android/F-Droid)
 
 A notable client that uses this API is the LibreTranslater Android App (available on F-Droid).
 
-* How it interacts: The app acts as a human-usable interface. When a user types a sentence, the app sends a POST request to a LibreTranslate instance.
-* What it offers: It provides users with a private and offline translation tool.
+**Functionality:** The app provides a mobile interface for private, self-hosted translations. It allows users to bypass proprietary services like Google Translate by pointing the app to a custom LibreTranslate instance.
+
+* How it interacts: Upon startup, the app performs a `GET /languages` request to synchronize the available language pairs with the local UI. When a user inputs text, the client sends a `POST /translate` request with a JSON payload. The app then parses the JSON response to display the translated string in the UI. The client monitors HTTP status codes (e.g., `400` for unsupported languages or `429` for rate limiting) to provide user feedback.
 
 ---
 
