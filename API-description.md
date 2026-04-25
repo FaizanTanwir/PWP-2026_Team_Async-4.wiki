@@ -115,18 +115,44 @@ This section is important because it outlines the concepts that you will later i
 
 :pencil2: *Write your text here and draw the diagram*
 
-The API follows a Resource-Oriented Architecture (ROA), where every entity in the language learning hierarchy is an independent, addressable object. This allows clients to navigate the pedagogical structure through unique URIs.
+The Async-Linguist API is centered around the transition from static linguistic data to dynamic pedagogical content. The system manages Organizational Hierarchy, Linguistic Assets and User Identities.
 
-The system is modeled as a nested hierarchy, but each resource maintains its own lifecycle and can be accessed or modified independently.
-* Course (/api/courses/{id}): The root resource. It links two Language resources (Source and Target).
-* Section (/api/sections/{id}): A high-level organizational unit. It belongs to a Course.
-* Chapter (/api/chapters/{id}): A thematic container (e.g., "Dining Out") that aggregates specific learning objectives.
-* Task (/api/tasks/{id}): A specific pedagogical unit. A specialized type of Task is the Exercise, which dynamically pulls questions from its parent Chapter.
-* Sentence (/api/sentences/{id}): The core data unit. It represents a full string of text in the target language. Posting a new sentence triggers the machine-to-machine integration with the auxiliary translation service.
-* Word (/api/words/{id}): A fine-grained resource extracted from Sentences. Each word contains metadata for Pronunciation and a collection of Meanings.
-* Attempt (/api/attempts/{id}): A user-generated resource created when a student submits a voice recording for transcription and comparison.
+### 2.1 Definition of Concepts
+
+**User:** Represents any registered individual. Using Role-Based Access Control (RBAC), users are classified into Admins (site owners), Teachers (who create and curate content) and Students (who engage with practice sessions).
+
+**Language:** An entity defining the linguistic context (e.g., Finnish, Urdu, English) using ISO codes.
+
+**Course:** A curriculum created by a teacher. It defines a language pair: a Source (base) language and a Target language (language to learn by the end of the course).
+
+**Unit:** A thematic module within a course (e.g., "At the Airport"). It serves as the primary grouping for learning materials.
+
+**Sentence:** The central unit of instruction. It consists of paired text in both the source and target languages. A sentence is linked to a specific Unit and linked to the User who created it for audit.
+
+**Word:** A granular linguistic component extracted from a sentence. It includes the term itself, its lemma (root form), and its specific translation.
+
+**Submission:** A record of a student's interaction with the API. It captures the dynamic nature of the pedagogy by storing the specific question type generated (e.g., MCQ, scramble), the student's response, and a calculated accuracy score.
+
+### 2.2 Relations Among Concepts
+The system follows a hierarchical relationship:
+
+* A User (Teacher) can create and manage multiple Courses.
+
+* A Course is defined by exactly two Languages (Source and Target).
+
+* A Course can contain many Units, but a Unit belongs to only one Course.
+
+* A Unit acts as a container for multiple Sentences.
+
+* There is a Many-to-Many relationship between Sentences and Words: a single sentence is composed of many words, and a specific word can appear in multiple sentences across different units.
+
+* A Submission connects a User (Student) to a Unit. It represents a snapshot of a practice attempt, linking to a student's performance.
+
+### 2.3 Conceptual Model Diagram
 
 <img width="506" height="629" alt="diagram" src="https://github.com/user-attachments/assets/8f2c20dd-efc3-4b3c-b31a-8678bc73dbda" />
+
+
 
 ---
 
