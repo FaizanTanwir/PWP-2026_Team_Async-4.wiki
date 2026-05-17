@@ -170,7 +170,7 @@ The client layouts were wireframed on FIGMA:
 
 **DashboardLayout** (authenticated) — sidebar + main content area:
 
-<img width="80%" alt="image" src="https://github.com/user-attachments/assets/b1c96d43-5885-4301-a5cc-204876bb5c3b" />
+<img width="80%"  alt="image" src="https://github.com/user-attachments/assets/2a78ea18-246d-4cc6-b267-053b708afef9" />
 
 
 <img src="https://github.com/user-attachments/assets/814b5ba3-3f0a-4ac5-a951-5e1fc0890b38" alt="4_login" width="80%" />
