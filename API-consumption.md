@@ -169,21 +169,9 @@ The client layouts were wireframed on FIGMA:
 <img  width="80%" alt="image" src="https://github.com/user-attachments/assets/daf0da06-818a-44f6-91ed-7e411b61de80" />
 
 **DashboardLayout** (authenticated) — sidebar + main content area:
-```text
-┌──────────────────────────────────────────────┐
-│  [Logo / Brand]          [User] [Logout]      │  ← Header
-├──────────┬───────────────────────────────────┤
-│ Sidebar  │                                   │
-│          │   [Page Title]                    │
-│ ▶ Home   │                                   │
-│ ▶ Courses│   [Main Content Area]             │
-│ ▶ About  │   (lists, forms, quiz, scores)    │
-│          │                                   │
-│ [Teacher │                                   │
-│  only]   │                                   │
-│ ▶ Langs  │                                   │
-└──────────┴───────────────────────────────────┘
-```
+
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/b1c96d43-5885-4301-a5cc-204876bb5c3b" />
+
 
 <img src="https://github.com/user-attachments/assets/814b5ba3-3f0a-4ac5-a951-5e1fc0890b38" alt="4_login" width="80%" />
 
