@@ -171,6 +171,7 @@ The client layouts were wireframed on FIGMA:
 **DashboardLayout** (authenticated) — sidebar + main content area:
 
 **Admin Layout** 
+
 <img width="80%"  alt="image" src="https://github.com/user-attachments/assets/2a78ea18-246d-4cc6-b267-053b708afef9" />
 
 **Teacher Layout** 
