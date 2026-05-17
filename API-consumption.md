@@ -172,6 +172,20 @@ The client layouts were wireframed on FIGMA:
 
 <img width="80%"  alt="image" src="https://github.com/user-attachments/assets/2a78ea18-246d-4cc6-b267-053b708afef9" />
 
+**TeacherLayout** 
+
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/fe7649ad-26aa-478f-8e83-8771d99419a1" />
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/b11592f9-e5bb-40ae-8765-2f56d96b1575" />
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/e13b52ec-31bf-4eea-ba3f-6b39f73aa253" />
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/489bddb9-d931-4813-8745-3cd1814623f5" />
+
+**StudentLayout**
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/8c552feb-8e2e-4729-9050-83cb32c46601" />
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/2ce9233b-0948-465a-ab35-b4e58075a017" />
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/d29e711f-6964-4dc3-8572-0109f1ba3869" />
+<img width="80%" alt="image" src="https://github.com/user-attachments/assets/ddb54832-cbe0-4a73-9f97-1d3cbccb1339" />
+
+
 
 ---
 
@@ -363,48 +377,6 @@ You must provide a description of the service. You must clarify which are the go
 :pencil2: *Write your description here*
 
 ---
-### Idea and Justification
-
-**What it does:** LibreTranslate is a self-hosted, open-source machine translation
-service. In AsyncLinguist, it automatically translates the `text_source` of a sentence
-to `text_target` and assists in populating vocabulary words when a teacher creates
-new content.
-
-**Why a separate service (not inline in the API)?**
-
-Performing translation inside the Laravel HTTP request cycle would be problematic for three reasons:
-
-1. **Resource contention:** Translation requires loading neural network model files (400–700 MB
-   per language pair) into memory and performing CPU-bound matrix operations. Running this
-   inside the PHP process that serves API requests would starve concurrent requests of CPU
-   and memory, directly degrading API response times.
-
-2. **Language model lifecycle:** Translation models need to be loaded once and kept warm.
-   A PHP web request has no persistent state between requests — each request would need to
-   reload models from disk, making translation 10-20× slower. A dedicated long-running service
-   keeps models in memory indefinitely.
-
-3. **Independent scaling and failure isolation:** If LibreTranslate becomes slow or crashes,
-   the API continues to function — sentence creation simply falls back to accepting a
-   manually provided `text_target`. If translation were inline, a LibreTranslate failure
-   would cause all sentence creation requests to fail.
-
-### Overview
-
-LibreTranslate runs as a Docker container (`linguist_translator`) within the same Docker
-network as the Laravel API. The Laravel `TranslationService` class encapsulates all
-communication with it, so no controller has direct knowledge of LibreTranslate.
-
-**Pre-loaded language pairs** (configured in `docker-compose.yml`):
-`LT_LOAD_ONLY=en,fi,ur,de` — English, Finnish, Urdu, German.
-
-**Integration point:** When `POST /api/units/{unit}/sentences` is received:
-1. The controller delegates to `TranslationService::translate(text, sourceLang, targetLang)`.
-2. The service dispatches a queued Job (`TranslateSentenceJob`) to avoid blocking the HTTP response.
-3. The job calls `POST http://libretranslate:5000/translate` with the sentence text.
-4. On success, the job updates the sentence record's `text_target` and creates linked Word resources.
-5. The teacher's client receives the created sentence immediately; the translation populates
-   asynchronously within seconds.
 
 ### Functional requirements
 
