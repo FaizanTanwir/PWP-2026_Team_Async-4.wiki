@@ -505,6 +505,8 @@ sequenceDiagram
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
 ---
+Claude (Anthropic) was used to help write, structure, and format this wiki section.
+Implementation code, architectural decisions, and tool choices are the team's own work.
 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
