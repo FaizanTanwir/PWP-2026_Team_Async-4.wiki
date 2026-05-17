@@ -172,14 +172,15 @@ The client layouts were wireframed on FIGMA:
 
 <img width="80%"  alt="image" src="https://github.com/user-attachments/assets/2a78ea18-246d-4cc6-b267-053b708afef9" />
 
-**TeacherLayout** 
-
+**Teacher Layout** 
+<br><br>
 <img width="80%" alt="image" src="https://github.com/user-attachments/assets/fe7649ad-26aa-478f-8e83-8771d99419a1" />
 <img width="80%" alt="image" src="https://github.com/user-attachments/assets/b11592f9-e5bb-40ae-8765-2f56d96b1575" />
 <img width="80%" alt="image" src="https://github.com/user-attachments/assets/e13b52ec-31bf-4eea-ba3f-6b39f73aa253" />
 <img width="80%" alt="image" src="https://github.com/user-attachments/assets/489bddb9-d931-4813-8745-3cd1814623f5" />
 
-**StudentLayout**
+**Student Layout**
+<br><br>
 <img width="80%" alt="image" src="https://github.com/user-attachments/assets/8c552feb-8e2e-4729-9050-83cb32c46601" />
 <img width="80%" alt="image" src="https://github.com/user-attachments/assets/2ce9233b-0948-465a-ab35-b4e58075a017" />
 <img width="80%" alt="image" src="https://github.com/user-attachments/assets/d29e711f-6964-4dc3-8572-0109f1ba3869" />
