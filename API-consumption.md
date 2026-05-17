@@ -62,6 +62,43 @@ You must provide a description of the application. You must clarify which are th
 :pencil2: *Write here your application description*
 
 ---
+The AsyncLinguist web client is a **Single Page Application (SPA)** built with
+**Vue 3** (Composition API), **Pinia** (state management), **Vue Router**,
+and **Tailwind CSS + DaisyUI**. It runs entirely in the browser and communicates
+with the AsyncLinguist REST API using **Axios** with bearer token authentication.
+
+**Why this client?** The API is headless by design — it stores data and enforces
+business rules, but renders no HTML. The Vue SPA provides a role-aware interface
+that makes the API's capabilities accessible to non-technical teachers and students,
+while the client-side quiz engine adds interaction complexity beyond simple API mirroring.
+
+**API resources and methods accessed:**
+
+| API Endpoint | Methods | Used by |
+|---|---|---|
+| `POST /api/login` | POST | Both |
+| `POST /api/register` | POST | Both |
+| `POST /api/logout` | POST | Both |
+| `GET /api/languages` | GET | Both |
+| `POST /api/languages` | POST | Teacher |
+| `PATCH /api/languages/{id}` | PATCH | Teacher |
+| `DELETE /api/languages/{id}` | DELETE | Teacher |
+| `GET /api/languages/{id}/courses` | GET | Both |
+| `POST /api/languages/{id}/courses` | POST | Teacher |
+| `PATCH /api/courses/{id}` | PATCH | Teacher |
+| `DELETE /api/courses/{id}` | DELETE | Teacher |
+| `GET /api/courses/{id}/units` | GET | Both |
+| `POST /api/courses/{id}/units` | POST | Teacher |
+| `PATCH /api/units/{id}` | PATCH | Teacher |
+| `DELETE /api/units/{id}` | DELETE | Teacher |
+| `GET /api/units/{id}/sentences` | GET | Both |
+| `POST /api/units/{id}/sentences` | POST | Teacher |
+| `PATCH /api/sentences/{id}` | PATCH | Teacher |
+| `DELETE /api/sentences/{id}` | DELETE | Teacher |
+| `PATCH /api/words/{id}` | PATCH | Teacher |
+| `DELETE /api/words/{id}` | DELETE | Teacher |
+| `POST /api/submissions` | POST | Student |
+| `GET /api/submissions` | GET | Student |
 
 ### Functional requirements
 
