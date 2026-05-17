@@ -5,7 +5,7 @@
 |Author 2 name|  Atif Bashir        |                
 |Author 3 name|  Muhammad Bilal        |                   
 |Author 4 name|  Muhammad Faizan Tanveer        |                               
-|Evaluation mode |   6 different deliverables    |
+|Evaluation mode |   6 deliverables    |
 |API repo|               |
 |Client Repo|            |
 |Auxiliary service repo| |                
