@@ -187,7 +187,7 @@ The actual frontend (for Admin role), inspired by the wireframes, can also be se
 
 **Teacher GUI Layout:**
 <br><br>
-<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/b0984254-84cc-4192-8790-c333eff3118a" />
+<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/195d6c11-570f-4c80-bc50-bbe1c60ab051" />
 <img  width="80%" alt="image" src="https://github.com/user-attachments/assets/e7d2befc-4729-430c-aa26-92e2505d2706" />
 <img  width="80%" alt="image" src="https://github.com/user-attachments/assets/3d480923-14ec-465c-b21a-80aa645f0417" />
 <img  width="80%" alt="image" src="https://github.com/user-attachments/assets/5db94a36-5423-470b-a71e-07b574c5ce6b" />
