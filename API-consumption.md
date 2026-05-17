@@ -203,6 +203,11 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 **General Screenflow:**
+Navigation guards in `router/index.js` enforce:
+- Unauthenticated users → redirect to `/login`
+- Authenticated users visiting `/login` → redirect to `/`
+- Breadcrumb navigation allows back-navigation at each level
+
 ```text
 /login ──────────────────────────────────────────────► /register
 │
