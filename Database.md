@@ -215,30 +215,6 @@ Submissions are used to track student performance.
 - One sentence contains many words.
 - One word can appear in many sentences.
 
----
-
-## Diagram Description
-
-```text
-User
- ├── creates → Course
- ├── creates → Sentence
- └── submits → Submission
-
-Language
- ├── used as source language in → Course
- ├── used as target language in → Course
- └── contains → Word
-
-Course
- └── contains → Unit
-
-Unit
- ├── contains → Sentence
- └── contains → Submission
-
-Sentence
- └── linked to ↔ Word
 
 
 <img width="694" height="566" alt="ER Diagram" src="https://github.com/user-attachments/assets/46a7fdc8-9bc6-4530-9e8e-a06d8bd10bc6" />
