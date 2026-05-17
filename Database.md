@@ -55,18 +55,12 @@ The system consists of three main parts:
 - **API Layer:** Provides endpoints for creating, reading, updating, and deleting data.
 - **Web Application:** A browser-based interface where teachers manage learning content and students complete exercises.
 
-At the moment, the system supports four languages:
-
-- English (`en`)
-- Finnish (`fi`)
-- German (`de`)
-- Urdu (`ur`)
 
 Example courses include:
 
 - English to Finnish
 - German to Finnish
-- Urdu to Finnish
+
 
 The API is the central component that connects the web application to the database.
 
@@ -101,7 +95,7 @@ Users can have different roles:
 A user can create courses, add sentences, and submit exercise answers.
 
 ### Language
-Represents a language, such as English, Finnish, German, or Urdu.
+Represents a language, such as English, Finnish, or German.
 
 Each language has:
 
@@ -117,7 +111,6 @@ Examples:
 
 - English to Finnish
 - German to Finnish
-- Urdu to Finnish
 
 Each course:
 
