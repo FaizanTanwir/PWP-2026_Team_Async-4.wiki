@@ -1,4 +1,4 @@
-# Important information for Deadline 1
+# Important information for Deadline 2
 
 
 :bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 2** *(see course information at [Lovelace](http://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/))*
