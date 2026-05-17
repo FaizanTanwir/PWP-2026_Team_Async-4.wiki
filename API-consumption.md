@@ -170,6 +170,7 @@ The client layouts were wireframed on FIGMA:
 
 **DashboardLayout** (authenticated) — sidebar + main content area:
 
+**Admin Layout** 
 <img width="80%"  alt="image" src="https://github.com/user-attachments/assets/2a78ea18-246d-4cc6-b267-053b708afef9" />
 
 **Teacher Layout** 
@@ -398,6 +399,27 @@ Provide a diagram that shows how the service communicates with other parts in th
 :pencil2: *Put your diagram here*
 
 ---
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as Vue 3 Client (Browser)
+    participant API as Laravel API (Port 8000)
+    participant DB as MySQL DB (Port 3306)
+    participant Queue as Queue Worker
+    participant LT as LibreTranslate (Port 5000)
+
+    User->>API: POST /api/units/{id}/sentences (Bearer Token)
+    API->>DB: Save initial sentence metadata
+    API->>Queue: Dispatch translation Job
+    API-->>User: 202 Accepted (Response to client)
+    
+    Note over Queue,LT: Asynchronous Processing
+    Queue->>LT: POST /translate (Internal HTTP)
+    LT-->>Queue: Return {translatedText: "..."}
+    Queue->>DB: Update DB with translations + lemmas
+```
+
+
 ## Auxiliary service implementation
 
 <details>
