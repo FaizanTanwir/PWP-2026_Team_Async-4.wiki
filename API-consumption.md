@@ -270,10 +270,12 @@ Draw the screen workflow of your client (show the possible screens that you can 
 ---
 ### Client Features and Complexity
 
-Beyond direct API mapping, the client adds:
+Beyond direct API mapping, the client adds/allows:
+
+**Bulk Upload**:
 
 **Pinia Quiz Store** (`stores/quiz.js`): Manages quiz session state entirely client-side —
-tracks current question index, accumulates submission results, computes running average
+tracks current question index, accumulates submission results, and computes running average
 accuracy, and determines completion — without additional API calls between questions.
 
 **Role-Based UI**: Teacher-only create/edit/delete controls are conditionally rendered
