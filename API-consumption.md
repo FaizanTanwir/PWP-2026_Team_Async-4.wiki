@@ -120,7 +120,33 @@ Provide a use case diagram of your application. For each case, specify which is 
 :pencil2: *Draw your diagram here including a discussion of use cases*
 
 ---
+AsyncLinguist Web Client — Use Cases
+```text
+[Teacher]
+├── Register / Login
+├── Manage Languages (Create, View, Edit, Delete)
+├── Manage Courses (Create under language, Edit, Delete)
+├── Manage Units (Create under course, Edit, Delete)
+├── Manage Sentences (Create with auto-translation, Edit, Delete)
+└── Manage Words (Edit translation/lemma, Delete)
+[Student]
+├── Register / Login
+├── Browse available Languages and Courses
+├── Browse Units in a Course
+├── Take Quiz (receive sentences, submit answers)
+└── View Submission History and Accuracy Scores
+[Both]
+└── Logout
+```
 
+**API resources per use case:**
+
+| Use Case | API Resource(s) | Methods |
+|---|---|---|
+| Create Course | `/api/languages/{id}/courses` | POST |
+| Take Quiz | `/api/units/{id}/sentences`, `/api/submissions` | GET, POST |
+| View History | `/api/submissions` | GET |
+| Manage Words | `/api/words/{id}` | PATCH, DELETE |
 
 ## Client design
 ### GUI layout
@@ -137,6 +163,34 @@ Draw a diagram of the client layout. Students can use any software they want to 
 </details>
 
 ---
+The client layouts were wireframed on FIGMA:
+
+**AuthLayout** (unauthenticated) — centered card on a minimal background:
+```text
+┌─────────────────────────────────┐
+│         AsyncLinguist           │
+│  ┌───────────────────────────┐  │
+│  │  [Login / Register Form]  │  │
+│  └───────────────────────────┘  │
+└─────────────────────────────────┘
+```
+
+**DashboardLayout** (authenticated) — sidebar + main content area:
+```text
+┌──────────────────────────────────────────────┐
+│  [Logo / Brand]          [User] [Logout]      │  ← Header
+├──────────┬───────────────────────────────────┤
+│ Sidebar  │                                   │
+│          │   [Page Title]                    │
+│ ▶ Home   │                                   │
+│ ▶ Courses│   [Main Content Area]             │
+│ ▶ About  │   (lists, forms, quiz, scores)    │
+│          │                                   │
+│ [Teacher │                                   │
+│  only]   │                                   │
+│ ▶ Langs  │                                   │
+└──────────┴───────────────────────────────────┘
+```
 
 <img src="https://github.com/user-attachments/assets/814b5ba3-3f0a-4ac5-a951-5e1fc0890b38" alt="4_login" width="80%" />
 
@@ -147,7 +201,6 @@ Draw a diagram of the client layout. Students can use any software they want to 
 <img src="https://github.com/user-attachments/assets/d39ee8ee-5b31-4514-90ab-d9c24562b183" alt="3_userrole" width="80%" />
 
 <img src="https://github.com/user-attachments/assets/74cb2d7c-24cd-4008-bfab-cc41681b2131" alt="5_documentation" width="80%" />
-
 
 ---
 
@@ -166,6 +219,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 </details>
 
 ---
+
 **Admin Screenflow:**
 <br><br>
 <img width="111" height="301" alt="Admin Diagram" src="https://github.com/user-attachments/assets/825b871b-9ecf-42f8-b810-29b317248668" />
@@ -173,9 +227,6 @@ Draw the screen workflow of your client (show the possible screens that you can 
 **Student/Teacher Screenflow:**
 <br><br>
 <img width="521" height="782" alt="Screen Workflow" src="https://github.com/user-attachments/assets/6666b8b8-b757-4c41-bcb8-a286913ae6b0" />
-
-
-
 
 
 ## Client implementation
