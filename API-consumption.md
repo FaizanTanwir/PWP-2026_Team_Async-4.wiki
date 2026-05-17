@@ -172,31 +172,6 @@ The client layouts were wireframed on FIGMA:
 
 <img width="80%"  alt="image" src="https://github.com/user-attachments/assets/2a78ea18-246d-4cc6-b267-053b708afef9" />
 
-**Deployed Layout**
-The actual frontend (for Admin role), inspired by the wireframes, can also be seen here:
-
-<img src="https://github.com/user-attachments/assets/814b5ba3-3f0a-4ac5-a951-5e1fc0890b38" alt="4_login" width="80%" />
-
-<img src="https://github.com/user-attachments/assets/2abea33f-a717-439f-a8ff-8b868a37f47d" alt="1_dashboard" width="80%" />
-
-<img src="https://github.com/user-attachments/assets/b1be25d9-b8e5-4377-a7f5-d11957df60ca" alt="2_users" width="80%" />
-
-<img src="https://github.com/user-attachments/assets/d39ee8ee-5b31-4514-90ab-d9c24562b183" alt="3_userrole" width="80%" />
-
-<img src="https://github.com/user-attachments/assets/74cb2d7c-24cd-4008-bfab-cc41681b2131" alt="5_documentation" width="80%" />
-
-**Teacher GUI Layout:**
-<br><br>
-<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/195d6c11-570f-4c80-bc50-bbe1c60ab051" />
-<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/e7d2befc-4729-430c-aa26-92e2505d2706" />
-<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/3d480923-14ec-465c-b21a-80aa645f0417" />
-<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/5db94a36-5423-470b-a71e-07b574c5ce6b" />
-<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/646c7581-bc74-495b-bcc6-195ef82835b5" />
-<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/6577ad58-74a5-42bb-aa81-4c7fb17fe119" />
-<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/6c1a6178-d5e0-4a73-9b66-b5a6a59410e7" />
-<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/a22012ee-a8a7-47d7-8ee9-ea2b665ec4fc" />
-
-
 
 ---
 
@@ -276,6 +251,94 @@ Draw the screen workflow of your client (show the possible screens that you can 
 :pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
 
 ---
+### Client Features and Complexity
+
+Beyond direct API mapping, the client adds:
+
+**Pinia Quiz Store** (`stores/quiz.js`): Manages quiz session state entirely client-side —
+tracks current question index, accumulates submission results, computes running average
+accuracy, and determines completion — without additional API calls between questions.
+
+**Role-Based UI**: Teacher-only create/edit/delete controls are conditionally rendered
+using the `getRole` computed property from the auth store. Students see a clean read-only
+view; teachers see action buttons and forms. This logic is entirely client-side.
+
+**Axios Interceptor** (`utils/api.js`): Automatically attaches `Authorization: Bearer`
+headers to every request. A response interceptor handles `401 Unauthorized` responses
+by triggering logout and redirecting to login — preventing the user from being stuck
+in a broken authenticated state.
+
+**Persistent Sessions**: Auth token and user object are stored in `localStorage`,
+surviving page refreshes. The app restores session state on load, so users do not
+need to log in again after closing the tab.
+
+**Toast Notifications**: `vue-toastification` provides non-intrusive feedback for
+all API operations (success on create/delete, error on failure with the API's error message).
+
+**DaisyUI Theming**: Supports `corporate` (light) and `business` (dark) themes.
+The theme is set via `data-theme` on the `<html>` element, making it trivially switchable.
+
+### Error Handling
+
+| Scenario | Client behavior |
+|---|---|
+| 401 Unauthorized | Axios interceptor logs out user and redirects to `/login` |
+| 403 Forbidden | Toast notification: "You don't have permission to do this." |
+| 404 Not Found | Toast notification with API error message |
+| 422 Validation Error | Form displays per-field error messages from `errors` response body |
+| Network error | Toast notification: "Connection failed. Check your network." |
+| Empty states | Views display "No items yet" prompts rather than blank screens |
+
+### Setup and Running the Client
+
+```bash
+cd frontend
+
+# Install dependencies
+npm install
+
+# Configure API URL
+cp .env.sample .env
+# Edit .env: VITE_API_BASE_URL=http://localhost:8000/api
+
+# Run development server
+npm run dev
+# Client available at http://localhost:5173
+
+# Build for production
+npm run build
+```
+
+**Dependencies:** Vue 3, Vite, Pinia, Vue Router, Axios, Tailwind CSS v4, DaisyUI v5,
+Lucide Vue Next (icons), Day.js (date formatting), Vue Toastification.
+
+### Client Visuals
+The actual frontend deployed, as per the wireframes, can also be seen here:
+
+**Admin role Layout:**
+
+<img src="https://github.com/user-attachments/assets/814b5ba3-3f0a-4ac5-a951-5e1fc0890b38" alt="4_login" width="80%" />
+
+<img src="https://github.com/user-attachments/assets/2abea33f-a717-439f-a8ff-8b868a37f47d" alt="1_dashboard" width="80%" />
+
+<img src="https://github.com/user-attachments/assets/b1be25d9-b8e5-4377-a7f5-d11957df60ca" alt="2_users" width="80%" />
+
+<img src="https://github.com/user-attachments/assets/d39ee8ee-5b31-4514-90ab-d9c24562b183" alt="3_userrole" width="80%" />
+
+<img src="https://github.com/user-attachments/assets/74cb2d7c-24cd-4008-bfab-cc41681b2131" alt="5_documentation" width="80%" />
+
+**Teacher GUI Layout:**
+<br><br>
+<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/195d6c11-570f-4c80-bc50-bbe1c60ab051" />
+<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/e7d2befc-4729-430c-aa26-92e2505d2706" />
+<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/3d480923-14ec-465c-b21a-80aa645f0417" />
+<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/5db94a36-5423-470b-a71e-07b574c5ce6b" />
+<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/646c7581-bc74-495b-bcc6-195ef82835b5" />
+<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/6577ad58-74a5-42bb-aa81-4c7fb17fe119" />
+<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/6c1a6178-d5e0-4a73-9b66-b5a6a59410e7" />
+<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/a22012ee-a8a7-47d7-8ee9-ea2b665ec4fc" />
+
+
 
 
 # Auxiliary Service
