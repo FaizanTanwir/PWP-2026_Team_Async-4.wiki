@@ -37,89 +37,208 @@ You can get a maximum of 5 points after completing this Chapter. More detailed e
 
 ---
 
-# RESTful API description
+# RESTful API Description
+
 ## Overview
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
-
-<bloquote>
-
-Describe the API you are going to implement. Also describe the larger imaginary architecture that would exist around that API - while you do not need to implement these other components, they will be helpful in imagining context for your API. Your API will be a component that stores, and offers an interface to, some important data in the larger ecosystem. Think about a larger system, and then take out one key piece to examine - this will be your API.
-
-Describe the API briefly and comment what is the main functionality that it exposes. Focus in the API not in any specific application that is using this API. Take into account that in the end, a Web API is an encapsulated functionality as well as the interface to access that functionality. Remember that your API is just one part of a larger machine. It does not need to do everything. There will be other components in the system to do those things. This course focuses on creating a small API in detail - thinking too big from the start will drown you in work later. 
-
-A really short version of an overview for the RESTful Web API could be: 
-
-<em>“The discussion forum Web API offers different functionalities to structure non-real-time conversations among the people of a group about topics they are interested in certain topic. Messages are grouped in Threads, that at the same time are grouped in Topics. The messages are accessible to anyone, but posts can only be created by providing credentials of a registered user [...] This API could exist as part of an online learning environment system where it is responsible for offering discussion forum features that can be included in other components of the learning environment. For example, a programming task (managed by a different component) can include its own discussion board managed by the discussion forum API[...]“</em>
-
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Write your description here*
 
 ### 1.1 Motivation
-In the current digital landscape, language learning platforms like Duolingo offer rigid, pre-defined curricula that often fails to cater to the specific linguistic needs of minority language speakers (e.g., Urdu speakers learning Finnish). Educators and advanced learners require a programmable way to generate structured, context-rich learning materials from raw, everyday sentences.
-Async-Linguist addresses this gap by providing a RESTful API that automates the transition from a simple string of text to a complex pedagogical hierarchy. By integrating automated translation and high-fidelity transcription, the API allows for the dynamic creation of verified vocabulary lists, pronunciation guides, and interactive exercises, effectively "programming" a personalised path to fluency.
+Many language learning applications provide fixed lessons that cannot easily be customized for specific language pairs. For example, a teacher may want to create Finnish learning material for Urdu-speaking students.
+
+This project provides a RESTful API for creating and managing language learning content. Teachers can create courses, organize them into units, and add bilingual sentences and vocabulary words. Students can complete exercises and submit their answers. The system stores these answers and records how accurate they were.
+
+The goal is to provide a flexible system where teachers can build their own learning materials and students can practice using structured content.
 
 ### 1.2 System Context
-The Async-Linguist is not a standalone application but a distributed system. It serves as the bridge between three distinct layers:
-The Database layer: A PostgreSQL database that maintains and stores resources like languages, courses etc.
-The Consumer Layer (Human Client): A web-based dashboard where admins build courses and students interact with learning resources.
-The Processing Layer (Machine Services): Two specialized auxiliary services running in Docker containers:
-LibreTranslate Service: Used for the initial machine translation and tokenization of sentences into discrete words.
-Transcription Service (Whisper): Used to convert student voice recordings into text for pronunciation assessment and to generate initial audio resources for vocabulary.
+The system consists of three main parts:
+
+- **Database Layer:** Stores all information such as users, languages, courses, units, sentences, words, and student submissions.
+- **API Layer:** Provides endpoints for creating, reading, updating, and deleting data.
+- **Web Application:** A browser-based interface where teachers manage learning content and students complete exercises.
+
+At the moment, the system supports four languages:
+
+- English (`en`)
+- Finnish (`fi`)
+- German (`de`)
+- Urdu (`ur`)
+
+Example courses include:
+
+- English to Finnish
+- German to Finnish
+- Urdu to Finnish
+
+The API is the central component that connects the web application to the database.
 
 ### 1.3 The API as a First-Class Citizen
-The system is designed with an API-first approach. While the web app is the primary consumer, the API is designed to be fully addressable by any machine-to-machine client. For instance, an automated script could "feed" the API thousands of sentences via the /sentences endpoint, and the API would coordinate with its auxiliary services to build an entire course library without human intervention. This separation ensures that the business logic (learning paths and user progress) remains independent of the specific translation or transcription technologies used.
+The system follows an API-first approach. All core functionality is available through the REST API.
+
+The API can be used by:
+
+- The web application
+- Mobile applications
+- Other external systems
+
+For example, a teacher can create a course and add sentences using the web interface, while a student can submit answers to exercises. All communication is handled through the API.
 
 ---
 
+# Main Concepts and Relations
 
-## Main concepts and relations
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
+The API is built around a set of related concepts that represent the structure of the language learning system.
 
-<bloquote>
-<strong>Identify and define</strong> the <strong>main concepts</strong> and describe the <strong>relations</strong> among them textually. Roughly, a concept is a real-world entity that is expected to be of interest to users or other services. This section will be a guideline for choosing your resources to implement in Deadline 3. Students should remember that some of the concepts might not be a resource by themselves, but just a part of it (resource property). In this section, students should not describe the RESTful resources, but identify which are the main ideas of the API. Do not forget to include the relations among the concepts.
+## Main Concepts
 
-A description of the main concepts for the Forum API could be: 
+### User
+A person who uses the system.
 
-<em>"The API permits users send messages. The forum contains a list of categories and a list of users. Each category specifies a name, a description and a thread. A thread is [...]The forum may contain 0 or more categories… Each category may have 0 or more threads… Users can write and read messages to a forum thread. A user has a profile, basic information, activity information (stores, for instance, all the messages sent by a user, the messages marked as favorites). [...]The user history contains information of the last 30 messages sent by the user.[…]"</em>
+Users can have different roles:
 
-Include a diagram which shows the relations among concepts.
+- **Admin:** Manages users and the overall system.
+- **Teacher:** Creates courses, units, and sentences.
+- **Student:** Completes exercises and submits answers.
 
-This section is important because it outlines the concepts that you will later implement. In particular, the diagram defined here will follow you throughout the project report and you will be adding more details to it. 
+A user can create courses, add sentences, and submit exercise answers.
 
+### Language
+Represents a language, such as English, Finnish, German, or Urdu.
 
-</bloquote>
+Each language has:
 
-</details>
+- A name
+- A two-letter language code
+
+Languages are used in courses and words.
+
+### Course
+A course represents a learning path between two languages.
+
+Examples:
+
+- English to Finnish
+- German to Finnish
+- Urdu to Finnish
+
+Each course:
+
+- Has a title
+- Has one source language
+- Has one target language
+- Is created by one user (teacher)
+
+A course contains multiple units.
+
+### Unit
+A unit is a lesson within a course.
+
+Examples:
+
+- Greetings
+- Shopping
+- At the Airport
+
+Each unit:
+
+- Has a title
+- Belongs to one course
+
+A unit contains multiple sentences and student submissions.
+
+### Sentence
+A sentence is the main learning item.
+
+Each sentence contains:
+
+- Text in the target language
+- Translation in the source language
+
+Each sentence:
+
+- Belongs to one unit
+- Is created by one user
+
+A sentence can be connected to multiple words.
+
+### Word
+A word is a vocabulary item.
+
+Each word may contain:
+
+- The word itself
+- Its base form (lemma)
+- Its translation
+
+Each word belongs to one language.
+
+A word can appear in multiple sentences.
+
+### Sentence-Word Link
+This is a connection between sentences and words.
+
+It allows:
+
+- One sentence to contain many words
+- One word to appear in many sentences
+
+This is a many-to-many relationship.
+
+### Submission
+A submission stores a student's answer to an exercise.
+
+Each submission includes:
+
+- Exercise type (for example: multiple choice, translation, scramble)
+- Question text
+- Student's answer
+- Correct answer
+- Accuracy score
+
+Each submission:
+
+- Belongs to one user
+- Belongs to one unit
+
+Submissions are used to track student performance.
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+## Relationships Between Concepts
 
-The API follows a Resource-Oriented Architecture (ROA), where every entity in the language learning hierarchy is an independent, addressable object. This allows clients to navigate the pedagogical structure through unique URIs.
+- One user can create many courses.
+- One user can create many sentences.
+- One user can make many submissions.
+- One language can be used in many courses.
+- One language can contain many words.
+- One course contains many units.
+- One unit contains many sentences.
+- One unit contains many submissions.
+- One sentence contains many words.
+- One word can appear in many sentences.
 
-* **Language:** Represents a linguistic system (e.g., Finnish). It stores metadata such as ISO codes and supported phonemes. It serves as the foundational "anchor" for all curriculum data.
+---
 
-* **Course:** A high-level container representing a specific learning path. It maps the relationship between a Source Language and a Target Language, defining the pedagogical direction.
+## Diagram Description
 
-* **Unit:** A thematic grouping of material (e.g., "At the Airport"). It provides context, titles, and difficulty levels, acting as a parent container for specific learning content.
+```text
+User
+ ├── creates → Course
+ ├── creates → Sentence
+ └── submits → Submission
 
-* **Sentence:** The primary unit of study. It contains the raw string of target text and its translated counterpart. Each sentence is a unique resource that can be independently updated or audited.
+Language
+ ├── used as source language in → Course
+ ├── used as target language in → Course
+ └── contains → Word
 
-* **Word:** A discrete linguistic token (lemma). It stores dictionary forms, parts of speech, and phonetic metadata. Words are decoupled from sentences to allow for "Global" dictionary management.
+Course
+ └── contains → Unit
 
-* **Attempt:** A record of user performance. It holds the state of a specific speech interaction, including the file path to the user's audio and the calculated accuracy score returned by the processing microservice.
+Unit
+ ├── contains → Sentence
+ └── contains → Submission
 
+Sentence
+ └── linked to ↔ Word
 
 
 <img width="694" height="566" alt="ER Diagram" src="https://github.com/user-attachments/assets/46a7fdc8-9bc6-4530-9e8e-a06d8bd10bc6" />
