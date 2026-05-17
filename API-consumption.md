@@ -201,6 +201,22 @@ Draw the screen workflow of your client (show the possible screens that you can 
 </details>
 
 ---
+```text
+/login ──────────────────────────────────────────────► /register
+│
+▼ (on success)
+/dashboard
+│
+├──► /courses ──► /courses/:id/units ──► /units/:id/sentences
+│         │               │                      │
+│    [Teacher:        [Teacher:             [Teacher:
+│     CRUD]            CRUD]                 CRUD words]
+│                        │
+│                        ▼
+│               /quiz/:unitId ──► (submit answers) ──► /submissions
+│
+└──► /about
+```
 
 **Admin Screenflow:**
 <br><br>
