@@ -121,7 +121,8 @@ The API follows a Resource-Oriented Architecture (ROA), where every entity in th
 * **Attempt:** A record of user performance. It holds the state of a specific speech interaction, including the file path to the user's audio and the calculated accuracy score returned by the processing microservice.
 
 
-<img width="1936" height="1701" alt="er-diagram-async-linguist-final" src="https://github.com/user-attachments/assets/41499647-e782-44b5-a886-f672bce700e8" />
+
+<img width="694" height="566" alt="ER Diagram" src="https://github.com/user-attachments/assets/46a7fdc8-9bc6-4530-9e8e-a06d8bd10bc6" />
 
 
 ---
