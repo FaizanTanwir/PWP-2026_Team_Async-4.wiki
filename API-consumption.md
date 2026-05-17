@@ -172,8 +172,8 @@ The client layouts were wireframed on FIGMA:
 
 <img width="80%"  alt="image" src="https://github.com/user-attachments/assets/2a78ea18-246d-4cc6-b267-053b708afef9" />
 
-**Deployed Layout**
-The actual frontend (for Admin role), inspired by the wireframes, can also be seen here:
+**Deployed Layout:**
+The actual frontend layouts, as per the wireframes, can also be seen here:
 
 <img src="https://github.com/user-attachments/assets/814b5ba3-3f0a-4ac5-a951-5e1fc0890b38" alt="4_login" width="80%" />
 
