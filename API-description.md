@@ -63,9 +63,22 @@ A really short version of an overview for the RESTful Web API could be:
 :pencil2: *Write your description here*
 
 ### 1.1 Motivation
-In the current digital landscape, language learning platforms like Duolingo offer rigid, pre-defined curricula that often fail to cater to the specific linguistic needs of minority language speakers (e.g., Urdu speakers learning Finnish). Educators and advanced learners require a programmable way to generate structured, context-rich learning materials from raw, everyday sentences.
 
-Async-Linguist addresses this gap by providing a RESTful API that automates the transition from a simple string of text to a complex pedagogical hierarchy.By integrating automated translation and tokenization, the API allows educators to "program" a personalized path to fluency. Innovation lies in Dynamic Testing: rather than static quizzes, the API generates unique Multiple Choice Questions (MCQs), Fill-in-the-blanks, and Jumbled Sentence exercises every time a student practices, ensuring true linguistic comprehension rather than rote memorization.
+AsyncLinguist is a RESTful API for creating and managing structured language learning content.
+Existing platforms such as Duolingo offer fixed curricula that cannot be customized for
+specific learner groups — for example, a Finnish teacher working with Urdu-speaking students.
+
+AsyncLinguist solves this by exposing a programmable interface where teachers can build
+bilingual courses, organize them into units and sentences, and have vocabulary automatically
+extracted and translated. Students interact with the same API to take quizzes and track
+their accuracy over time.
+
+The API is the authoritative data layer in the system. It stores all resources (Languages,
+Courses, Units, Sentences, Words, Submissions), enforces access control, and delegates
+computationally heavy translation work to a dedicated auxiliary service (LibreTranslate).
+Any future client—a mobile app, a voice assistant, or a third-party integration—can communicate with the
+system exclusively through this API without any modification to the server.
+
 
 ### 1.2 System Context
 The Async-Linguist is not a standalone application but a distributed system. It serves as the bridge between three distinct layers:
