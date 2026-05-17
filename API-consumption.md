@@ -441,6 +441,10 @@ Provide a diagram that shows how the service communicates with other parts in th
 :pencil2: *Put your diagram here*
 
 ---
+All communication between Laravel and LibreTranslate uses HTTP over the internal
+Docker bridge network (`linguist_network`). LibreTranslate is not exposed on any
+external port in production.
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -496,7 +500,124 @@ sequenceDiagram
 :pencil2: *Do not need to write anything here. Implement your service*
 
 ---
+### LibreTranslate API Design
 
+LibreTranslate exposes a REST-style HTTP API. Below are the endpoints used by AsyncLinguist:
+
+**`POST /translate`** — Translate text between language pairs.
+
+Request:
+```json
+{
+  "q": "I am very hungry",
+  "source": "en",
+  "target": "fi",
+  "format": "text"
+}
+```
+
+Response `200 OK`:
+```json
+{
+  "translatedText": "Minulla on erittäin nälkä"
+}
+```
+
+Response `400 Bad Request` (unsupported language pair):
+```json
+{
+  "error": "Language not supported"
+}
+```
+
+**`GET /languages`** — List supported language pairs.
+
+Response `200 OK`:
+```json
+[
+  { "code": "en", "name": "English" },
+  { "code": "fi", "name": "Finnish" },
+  { "code": "de", "name": "German" },
+  { "code": "ur", "name": "Urdu" }
+]
+```
+
+**Classification:** LibreTranslate is a **CRUD REST / RPC Hybrid** at Richardson Level 2.
+`POST /translate` is verb-oriented (RPC-style). `GET /languages` is a proper resource endpoint.
+There are no `PATCH`/`DELETE` operations because translations are stateless computations,
+not persistent resources. No HATEOAS links are present.
+
+**Why this classification is acceptable for our use case:** We use LibreTranslate purely
+as a computation service — we send text and receive a translation. We do not need to
+update or delete translations (we store and manage the results ourselves in the Laravel
+database). The stateless RPC-style interface is appropriate for this auxiliary role.
+
+### Laravel TranslationService (Code Structure)
+
+The auxiliary service integration is encapsulated in `app/Services/TranslationService.php`:
+
+```php
+/**
+ * TranslationService
+ *
+ * Encapsulates HTTP communication with the LibreTranslate auxiliary service.
+ * Called from queued jobs to avoid blocking HTTP request handling.
+ *
+ * @param string $text - Source text to translate
+ * @param string $sourceLang - ISO 639-1 code of source language (e.g., "en")
+ * @param string $targetLang - ISO 639-1 code of target language (e.g., "fi")
+ * @return string - Translated text
+ * @throws \Illuminate\Http\Client\RequestException - On HTTP failure or timeout
+ */
+public function translate(string $text, string $sourceLang, string $targetLang): string
+{
+    $response = Http::timeout(30)->post(
+        config('services.libretranslate.url') . '/translate',
+        [
+            'q'      => $text,
+            'source' => $sourceLang,
+            'target' => $targetLang,
+            'format' => 'text',
+        ]
+    );
+
+    $response->throw(); // Throws on 4xx/5xx
+    
+    return $response->json('translatedText');
+}
+```
+
+This structure means: controllers never know LibreTranslate exists; the URL is
+configurable via `config/services.php`; timeouts are explicit; errors propagate
+cleanly as exceptions that the queue worker can retry.
+
+### Setup and Running the Auxiliary Service
+
+LibreTranslate starts automatically with `docker compose up`. No additional configuration
+is required for local development.
+
+```bash
+# Start all services including LibreTranslate
+cd laravel-api
+docker compose up -d
+
+# Verify LibreTranslate is running
+curl http://localhost:5000/languages
+
+# Test translation directly
+curl -X POST http://localhost:5000/translate \
+  -H "Content-Type: application/json" \
+  -d '{"q": "Hello", "source": "en", "target": "de", "format": "text"}'
+# Expected: {"translatedText": "Hallo"}
+```
+
+**Note:** First startup downloads ~500MB of language model files per language pair.
+Allow 5–10 minutes for initial model loading before LibreTranslate is ready to
+serve requests.
+
+**Production:** LibreTranslate runs inside the Docker network and is not exposed
+externally. The `LT_LOAD_ONLY=en,fi,ur,de` environment variable restricts memory usage
+to only the required language pairs.
 
 # Use of AI
 
