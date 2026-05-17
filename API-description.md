@@ -81,15 +81,23 @@ system exclusively through this API without any modification to the server.
 
 
 ### 1.2 System Context
-The Async-Linguist is not a standalone application but a distributed system. It serves as the bridge between three distinct layers:
 
-* **The Database layer:** A MySQL database (managed via Laravel Eloquent) that maintains stores resources like Languages, Courses, Units, Sentences, and Words.
+AsyncLinguist operates as one component in a larger ecosystem:
 
-* **The Consumer Layer (Human Client):** A Vue.js dashboard where teachers build courses by adding sentences, and students engage with dynamically generated practice sessions.
+| Component | Role |
+|---|---|
+| **AsyncLinguist REST API** (this project) | Stores and manages all learning resources; enforces authentication and authorization; scores quiz submissions |
+| **Vue 3 Web Client** | Browser-based SPA used by teachers and students; communicates with the API over HTTPS using bearer tokens |
+| **LibreTranslate** | Self-hosted translation engine called by the API to auto-translate sentences and generate vocabulary; runs as a separate Docker service |
+| **MySQL Database** | Persists all resource state |
+| **Nginx Proxy Manager** | Terminates HTTPS and routes requests to the API in production |
 
-* **The Processing Layer (Machine Services):** A specialized auxiliary services running in Docker containers: <br />
-&nbsp;&nbsp;&nbsp;&nbsp;- LibreTranslate Service: Used for the initial machine translation and tokenization of sentences into discrete words. <br />
-&nbsp;&nbsp;&nbsp;&nbsp;- Note on Transcription Service (Whisper): Used to convert student voice recordings into text for pronunciation assessment and to generate initial audio resources for vocabulary. While high-fidelity transcription (Whisper) was initially considered, it was removed from the current scope due to the high computational resources required to host private instances and the associated costs of third-party managed services. We have prioritized free, open-source auxiliary services to ensure the project remains sustainable and self-hosted.
+The API does not generate HTML. All presentation logic is the client's responsibility.
+The API is responsible for: authenticating and authorizing requests, managing resource
+state, computing quiz scores, and orchestrating calls to the translation service.
+
+---
+
 
 ### 1.3 The API workflow
 
