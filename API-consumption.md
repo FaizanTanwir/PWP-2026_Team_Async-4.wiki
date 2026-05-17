@@ -166,14 +166,7 @@ Draw a diagram of the client layout. Students can use any software they want to 
 The client layouts were wireframed on FIGMA:
 
 **AuthLayout** (unauthenticated) — centered card on a minimal background:
-```text
-┌─────────────────────────────────┐
-│         AsyncLinguist           │
-│  ┌───────────────────────────┐  │
-│  │  [Login / Register Form]  │  │
-│  └───────────────────────────┘  │
-└─────────────────────────────────┘
-```
+<img  width="80%" alt="image" src="https://github.com/user-attachments/assets/daf0da06-818a-44f6-91ed-7e411b61de80" />
 
 **DashboardLayout** (authenticated) — sidebar + main content area:
 ```text
