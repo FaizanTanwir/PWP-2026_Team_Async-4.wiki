@@ -129,8 +129,9 @@ Draw the screen workflow of your client (show the possible screens that you can 
 </details>
 
 ---
-<img  alt="admin" src="https://github.com/user-attachments/assets/f2ee0c71-b23a-4d8b-98a6-91a44dc6ca2b" width="80%" />
-<img  alt="teacher_student" src="https://github.com/user-attachments/assets/0c60c5db-e323-47af-9c62-b56514564be9" width="80%" />
+<img width="206" height="375" alt="image" src="https://github.com/user-attachments/assets/ddee7252-0c16-4337-8bdc-71a3ba0e6006" />
+<img width="363" height="499" alt="image" src="https://github.com/user-attachments/assets/33aa7250-61fa-4dac-8c46-7040ab8d7bca" />
+
 
 
 ## Client implementation
