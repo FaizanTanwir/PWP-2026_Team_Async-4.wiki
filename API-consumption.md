@@ -269,7 +269,64 @@ Navigation guards in `router/index.js` enforce:
 :pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
 
 ---
+Beyond direct API mapping, the client adds:
 
+**Pinia Quiz Store** (`stores/quiz.js`): Manages quiz session state entirely client-side —
+tracks current question index, accumulates submission results, computes running average
+accuracy, and determines completion — without additional API calls between questions.
+
+**Role-Based UI**: Teacher-only create/edit/delete controls are conditionally rendered
+using the `getRole` computed property from the auth store. Students see a clean read-only
+view; teachers see action buttons and forms. This logic is entirely client-side.
+
+**Axios Interceptor** (`utils/api.js`): Automatically attaches `Authorization: Bearer`
+headers to every request. A response interceptor handles `401 Unauthorized` responses
+by triggering logout and redirecting to login — preventing the user from being stuck
+in a broken authenticated state.
+
+**Persistent Sessions**: Auth token and user object are stored in `localStorage`,
+surviving page refreshes. The app restores session state on load, so users do not
+need to log in again after closing the tab.
+
+**Toast Notifications**: `vue-toastification` provides non-intrusive feedback for
+all API operations (success on create/delete, error on failure with the API's error message).
+
+**DaisyUI Theming**: Supports `corporate` (light) and `business` (dark) themes.
+The theme is set via `data-theme` on the `<html>` element, making it trivially switchable.
+
+### 1.6 Error Handling
+
+| Scenario | Client behavior |
+|---|---|
+| 401 Unauthorized | Axios interceptor logs out user and redirects to `/login` |
+| 403 Forbidden | Toast notification: "You don't have permission to do this." |
+| 404 Not Found | Toast notification with API error message |
+| 422 Validation Error | Form displays per-field error messages from `errors` response body |
+| Network error | Toast notification: "Connection failed. Check your network." |
+| Empty states | Views display "No items yet" prompts rather than blank screens |
+
+### 1.7 Setup and Running the Client
+
+```bash
+cd frontend
+
+# Install dependencies
+npm install
+
+# Configure API URL
+cp .env.sample .env
+# Edit .env: VITE_API_BASE_URL=http://localhost:8000/api
+
+# Run development server
+npm run dev
+# Client available at http://localhost:5173
+
+# Build for production
+npm run build
+```
+
+**Dependencies:** Vue 3, Vite, Pinia, Vue Router, Axios, Tailwind CSS v4, DaisyUI v5,
+Lucide Vue Next (icons), Day.js (date formatting), Vue Toastification.
 
 # Auxiliary Service
 
