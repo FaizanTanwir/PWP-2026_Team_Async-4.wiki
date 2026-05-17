@@ -166,8 +166,10 @@ Draw the screen workflow of your client (show the possible screens that you can 
 </details>
 
 ---
+Admin Screenflow
 <img width="111" height="301" alt="Admin Diagram" src="https://github.com/user-attachments/assets/825b871b-9ecf-42f8-b810-29b317248668" />
 <br><br>
+Student/Teacher Screenflow
 <img width="521" height="782" alt="Screen Workflow" src="https://github.com/user-attachments/assets/6666b8b8-b757-4c41-bcb8-a286913ae6b0" />
 
 
