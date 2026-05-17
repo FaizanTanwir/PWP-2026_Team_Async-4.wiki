@@ -315,7 +315,7 @@ Lucide Vue Next (icons), Day.js (date formatting), Vue Toastification.
 ### Client Visuals
 The actual frontend deployed, as per the wireframes, can also be seen here:
 
-**Admin role Layout:**
+**Admin Layout:**
 
 <img src="https://github.com/user-attachments/assets/814b5ba3-3f0a-4ac5-a951-5e1fc0890b38" alt="4_login" width="80%" />
 
@@ -327,7 +327,7 @@ The actual frontend deployed, as per the wireframes, can also be seen here:
 
 <img src="https://github.com/user-attachments/assets/74cb2d7c-24cd-4008-bfab-cc41681b2131" alt="5_documentation" width="80%" />
 
-**Teacher GUI Layout:**
+**Teacher Layout:**
 <br><br>
 <img  width="80%" alt="image" src="https://github.com/user-attachments/assets/195d6c11-570f-4c80-bc50-bbe1c60ab051" />
 <img  width="80%" alt="image" src="https://github.com/user-attachments/assets/e7d2befc-4729-430c-aa26-92e2505d2706" />
@@ -338,7 +338,7 @@ The actual frontend deployed, as per the wireframes, can also be seen here:
 <img  width="80%" alt="image" src="https://github.com/user-attachments/assets/6c1a6178-d5e0-4a73-9b66-b5a6a59410e7" />
 <img  width="80%" alt="image" src="https://github.com/user-attachments/assets/a22012ee-a8a7-47d7-8ee9-ea2b665ec4fc" />
 
-
+**Student Layout:**
 
 
 # Auxiliary Service
