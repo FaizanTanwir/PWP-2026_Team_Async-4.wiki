@@ -172,19 +172,6 @@ The client layouts were wireframed on FIGMA:
 
 <img width="80%"  alt="image" src="https://github.com/user-attachments/assets/2a78ea18-246d-4cc6-b267-053b708afef9" />
 
-**Deployed Layout:**
-The actual frontend layouts, as per the wireframes, can also be seen here:
-
-<img src="https://github.com/user-attachments/assets/814b5ba3-3f0a-4ac5-a951-5e1fc0890b38" alt="4_login" width="80%" />
-
-<img src="https://github.com/user-attachments/assets/2abea33f-a717-439f-a8ff-8b868a37f47d" alt="1_dashboard" width="80%" />
-
-<img src="https://github.com/user-attachments/assets/b1be25d9-b8e5-4377-a7f5-d11957df60ca" alt="2_users" width="80%" />
-
-<img src="https://github.com/user-attachments/assets/d39ee8ee-5b31-4514-90ab-d9c24562b183" alt="3_userrole" width="80%" />
-
-<img src="https://github.com/user-attachments/assets/74cb2d7c-24cd-4008-bfab-cc41681b2131" alt="5_documentation" width="80%" />
-
 ---
 
 ### Screen workflow
@@ -294,7 +281,7 @@ all API operations (success on create/delete, error on failure with the API's er
 **DaisyUI Theming**: Supports `corporate` (light) and `business` (dark) themes.
 The theme is set via `data-theme` on the `<html>` element, making it trivially switchable.
 
-### 1.6 Error Handling
+### Error Handling
 
 | Scenario | Client behavior |
 |---|---|
@@ -305,7 +292,7 @@ The theme is set via `data-theme` on the `<html>` element, making it trivially s
 | Network error | Toast notification: "Connection failed. Check your network." |
 | Empty states | Views display "No items yet" prompts rather than blank screens |
 
-### 1.7 Setup and Running the Client
+### Setup and Running the Client
 
 ```bash
 cd frontend
@@ -327,6 +314,19 @@ npm run build
 
 **Dependencies:** Vue 3, Vite, Pinia, Vue Router, Axios, Tailwind CSS v4, DaisyUI v5,
 Lucide Vue Next (icons), Day.js (date formatting), Vue Toastification.
+
+### Deployed Frontend Layout
+The actual frontend layouts, as per the wireframes, can also be seen here:
+
+<img src="https://github.com/user-attachments/assets/814b5ba3-3f0a-4ac5-a951-5e1fc0890b38" alt="4_login" width="80%" />
+
+<img src="https://github.com/user-attachments/assets/2abea33f-a717-439f-a8ff-8b868a37f47d" alt="1_dashboard" width="80%" />
+
+<img src="https://github.com/user-attachments/assets/b1be25d9-b8e5-4377-a7f5-d11957df60ca" alt="2_users" width="80%" />
+
+<img src="https://github.com/user-attachments/assets/d39ee8ee-5b31-4514-90ab-d9c24562b183" alt="3_userrole" width="80%" />
+
+<img src="https://github.com/user-attachments/assets/74cb2d7c-24cd-4008-bfab-cc41681b2131" alt="5_documentation" width="80%" />
 
 # Auxiliary Service
 
