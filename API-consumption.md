@@ -380,6 +380,47 @@ You must provide a description of the service. You must clarify which are the go
 :pencil2: *Write your description here*
 
 ---
+LibreTranslate is our auxiliary service, which runs as a Docker container (`linguist_translator`) within the same Docker
+network as the Laravel API. The Laravel `TranslationService` class encapsulates all
+communication with it, so no controller has direct knowledge of LibreTranslate.
+
+### Idea and Justification
+
+**What it does:** LibreTranslate is a self-hosted, open-source machine translation
+service. In AsyncLinguist, it automatically translates the `text_source` of a sentence
+to `text_target` and assists in populating vocabulary words when a teacher creates
+new content.
+
+**Why a separate service (not inline in the API)?**
+
+Performing translation inside the Laravel HTTP request cycle would be problematic for three reasons:
+
+1. **Resource contention:** Translation requires loading neural network model files (400–700 MB
+   per language pair) into memory and performing CPU-bound matrix operations. Running this
+   inside the PHP process that serves API requests would starve concurrent requests of CPU
+   and memory, directly degrading API response times.
+
+2. **Language model lifecycle:** Translation models need to be loaded once and kept warm.
+   A PHP web request has no persistent state between requests — each request would need to
+   reload models from disk, making translation 10-20× slower. A dedicated long-running service
+   keeps models in memory indefinitely.
+
+3. **Independent scaling and failure isolation:** If LibreTranslate becomes slow or crashes,
+   the API continues to function — sentence creation simply falls back to accepting a
+   manually provided `text_target`. If translation were inline, a LibreTranslate failure
+   would cause all sentence creation requests to fail.
+
+**Pre-loaded language pairs** (configured in `docker-compose.yml`):
+`LT_LOAD_ONLY=en,fi,ur,de` — English, Finnish, Urdu, German.
+
+**Integration point:** When `POST /api/units/{unit}/sentences` is received:
+1. The controller delegates to `TranslationService::translate(text, sourceLang, targetLang)`.
+2. The service dispatches a queued Job (`TranslateSentenceJob`) to avoid blocking the HTTP response.
+3. The job calls `POST http://libretranslate:5000/translate` with the sentence text.
+4. On success, the job updates the sentence record's `text_target` and creates linked Word resources.
+5. The teacher's client receives the created sentence immediately; the translation populates
+   asynchronously within seconds.
+
 
 ### Functional requirements
 
