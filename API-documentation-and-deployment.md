@@ -70,6 +70,7 @@ For all resources you must cover:
 
 :pencil2: <em>Put the link to your API documentation here</em>
 
+The live documentation is available at:
 https://linguist-api.ddns.net/docs/api#/
 
 ---
@@ -206,7 +207,9 @@ https://linguist-api.ddns.net/
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
-AI was used for documentation and improving the textual clarity of the documentation. It was also used to have personalized learning while working with docker. Different docker concepts (like volumes) were explained by the AI to help us better understand it. Issues related with ports in docker were solved with the help of AI. It was also used to enhance our api documentation.
+
+Claude (Anthropic) was used to help draft and format this wiki section. Gemini was used to resolve issues with Docker and API documentation. All
+deployment decisions, configurations, and diagrams reflect the team's actual implementation.
 
 ---
 
