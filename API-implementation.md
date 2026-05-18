@@ -505,9 +505,9 @@ We utilised Gemini as a collaborative programming assistant to debug the issues 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Implemented the Sentences and Words controllers and services, enabling the core curriculum management.|Atif Bashir|6h| 
-|NestJS Setup, TypeORM Config & Caching Logic|Muhammad Faizan Tanveer|6h| 
-|Testing & Quality Assurance|Muhammad Bilal|5h| 
-|Wiki Documentation|Arshman Tariq|5h| 
+|Core API & Business Logic: Implemented Sentences, Words, and Units controllers. Managed the migration from TypeORM to Eloquent ORM.|Atif Bashir|6+8h| 
+|NestJS Setup, TypeORM Config & Caching Logic AND Laravel 12 setup, Docker orchestration (PHP-FPM, MySQL, LibreTranslate), and GET Caching logic using Laravel Cache facade.|Muhammad Faizan Tanveer|6+8h| 
+|Testing & Quality Assurance: Developed Feature/Unit tests (PHPUnit) to reach 96%+ coverage. Enforced code quality via Laravel Pint and Scramble documentation.|Muhammad Bilal|5+7h| 
+|Security & Documentation: Implemented Authentication (Sanctum), Role-Based Access Control (Spatie), and the Wiki Report.|Arshman Tariq|5+7h| 
 
 
