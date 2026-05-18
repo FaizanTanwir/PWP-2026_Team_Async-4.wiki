@@ -292,43 +292,14 @@ entirely from the information in this single request.
 
 ### 2.4 Connectedness
 
-API responses include related resource identifiers and, where appropriate, hypermedia links,
-allowing clients to navigate the resource graph without hardcoding URIs.
+Connectedness is implemented in this API through Logical Resource Nesting. This allows the client to navigate the relationship graph of the "Linguist" ecosystem by following a hierarchical path. This ensures that the state of the application is always context-aware.
 
-**Example — Course resource response:**
-```json
-{
-  "id": 3,
-  "title": "Finnish for Beginners",
-  "source_language_id": 1,
-  "target_language_id": 2,
-  "created_by_id": 5,
-  "links": {
-    "self": "/api/courses/3",
-    "units": "/api/courses/3/units",
-    "source_language": "/api/languages/1",
-    "target_language": "/api/languages/2"
-  }
-}
-```
+**Implementation Example:** Our routing structure is designed so that child resources are always accessed through their parents, maintaining a clear "connected" trail:
+- `GET /api/languages/{language}/courses`: Connects a Language to its Courses.
+- `GET /api/courses/{course}/units`: Connects a Course to its Units.
+- `GET /api/units/{unit}/sentences`: Connects a Unit to its Content.
 
-**Example — Sentence resource response:**
-```json
-{
-  "id": 12,
-  "text_source": "I am very hungry",
-  "text_target": "Ich habe sehr viel Hunger",
-  "unit_id": 7,
-  "words": [...],
-  "links": {
-    "self": "/api/sentences/12",
-    "unit": "/api/units/7"
-  }
-}
-```
-
-Clients can follow `links.units` from a course to reach its units, then `links` in a unit
-to reach its sentences, without constructing URLs themselves.
+**Justification:** By nesting these routes, the API forces a logical flow. A client cannot "lose" context (e.g., trying to load a sentence that doesn't belong to the active unit) because the URI itself maintains the connection. This structure fulfills the REST requirement of Connectedness by ensuring that resources are not isolated "islands" of data, but are part of a traversable, relational tree.
 
 ---
 
