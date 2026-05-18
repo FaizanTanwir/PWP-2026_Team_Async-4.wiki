@@ -218,8 +218,8 @@ deployment decisions, configurations, and diagrams reflect the team's actual imp
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Core Backend, JWT authentication, api documentation|Atif Bashir|14h| 
-|Auxiliary Service, automated word breakdown, LibreTranslate|Muhammad Faizan Tanveer|12h| 
-|Deployment, Ngrok setup, dockerization|Muhammad Bilal|15h| 
-|Frontend development, UI/UX, documentation, QA|Arshman Tariq|12h| 
+|Core Backend, authentication, api documentation, linting|Atif Bashir|14h| 
+|Auxiliary Service: Managed the LibreTranslate container, background Job processing for text files, and word breakdown logic.|Muhammad Faizan Tanveer|13h| 
+|Cloud Infrastructure: Handled VPS deployment (Kamatera), Docker orchestration, Nginx Proxy Manager (SSL), and Architecture Diagrams.|Muhammad Bilal|15h| 
+|Frontend & Docs: Vue 3 development, UI/UX design, and 100% OpenAPI/Scramble documentation coverage (Schemas, Examples, Error Codes).|Arshman Tariq|14h| 
 
