@@ -313,6 +313,8 @@ Connectedness is implemented in this API through Logical Resource Nesting. This 
 This section lists the additional features that will be graded as part of the API but are not required. In addition to implementing the feature you are also asked to write a short description for each. Please, note that you need to **document here** those aspects if you want to be graded. Is not enough to include them in the code. 
 </bloquote>
 
+</details>
+
 ##### 1- Asynchronous Bulk Content Processing
 
 To handle large-scale course creation, we implemented a **Bulk Upload** feature that accepts `multipart/form-data` (text files). Instead of processing these files synchronously—which would cause the request to time out and degrade server performance—we utilize **Laravel Queues**.
@@ -337,8 +339,6 @@ To ensure our system meets professional developer standards, we integrated a Ded
 - Auto-Discovery: The documentation is dynamically generated based on our controller type-hints and validation rules, ensuring it is always in sync with the actual code.
 
 - Sandboxing: It allows developers to test endpoints in real-time directly from the browser, significantly reducing the "time-to-first-call" for new contributors or team members.
-
-</details>
 
 ### URL Converters — Laravel Route Model Binding
 
