@@ -70,7 +70,7 @@ For all resources you must cover:
 
 :pencil2: <em>Put the link to your API documentation here</em>
 
-https://linguist-api.ddns.net/
+https://linguist-api.ddns.net/docs/api#/
 
 ---
 
