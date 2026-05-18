@@ -65,9 +65,21 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
+The database has good normalization but lacks *soft deletes* on critical tables.
+Currently, deleting a Unit cascades and permanently removes all Sentences, Words,
+and pivot records under it. Implementing Laravel's SoftDeletes on Units and
+Sentences would allow accidental deletions to be recovered, and would preserve
+historical Submission records that reference deleted content.
 
+Test coverage should be brought to 98%+ before the final evaluation. Specifically,
+the Words endpoints currently lack dedicated feature tests. Tests should cover:
+correct 422 responses for each validation rule failure, 403 responses when a student
+attempts teacher operations, and cascade behavior on deletion.
 
-:pencil2: *Write here your text*
+A student-facing *progress dashboard* would be the most valuable frontend addition:
+aggregate accuracy per unit, accuracy trend over time (Day.js for formatting, recharts
+or D3 for visualization), and a comparison of the student's accuracy against the
+class average — all derivable from existing Submission data.
 
 ---
 
