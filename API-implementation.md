@@ -352,8 +352,6 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 :pencil2: *Write your text here*
 
-The API utilizes NestJS Pipes (specifically `ParseIntPipe`) as URL converters for every :id parameter. This ensures that incoming string segments from the URL are automatically validated and cast to Number types before reaching the controller.
-
 Laravel's **Route Model Binding** serves as the URL converter mechanism. Every `{language}`,
 `{course}`, `{unit}`, `{sentence}`, `{word}`, and `{submission}` parameter in a route is
 automatically resolved to the corresponding Eloquent model instance before the controller
