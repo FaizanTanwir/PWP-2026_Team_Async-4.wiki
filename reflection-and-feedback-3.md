@@ -65,21 +65,14 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
-The database has good normalization but lacks *soft deletes* on critical tables.
-Currently, deleting a Unit cascades and permanently removes all Sentences, Words,
+- There are no *soft deletes* on critical tables. When we delet a Unit it cascades and permanently removes all Sentences, Words,
 and pivot records under it. Implementing Laravel's SoftDeletes on Units and
 Sentences would allow accidental deletions to be recovered, and would preserve
 historical Submission records that reference deleted content.
 
-Test coverage should be brought to 98%+ before the final evaluation. Specifically,
-the Words endpoints currently lack dedicated feature tests. Tests should cover:
-correct 422 responses for each validation rule failure, 403 responses when a student
-attempts teacher operations, and cascade behavior on deletion.
+- Test coverage should be brought to 98%+. I don't accept the current testing setup as important classes like Word, Sentence, Unit, Course, Language etc do not have their own unit tests. I would prefer if we have a separate folder in unit test for `Models` to make sure that these critical classes are instantiated properly.
 
-A student-facing *progress dashboard* would be the most valuable frontend addition:
-aggregate accuracy per unit, accuracy trend over time (Day.js for formatting, recharts
-or D3 for visualization), and a comparison of the student's accuracy against the
-class average — all derivable from existing Submission data.
+- Showing the progress of a student in a specific course would have been a great feature. Overall accuracy per unit, accuracy trend over time, and a comparison of the student's accuracy against the class average would have made the API client more resourceful.
 
 ---
 
@@ -99,17 +92,9 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-The sentence_word relationship taught me the difference between knowing a concept and
-applying it. Many-to-many with a pivot table is a standard database pattern; I knew
-it abstractly. But in D2, we implemented it with a SentenceWord model class, which
-was unnecessary and introduced complexity. Laravel's belongsToMany() with a plain
-pivot table is both simpler and more correct. The lesson was: "know your framework's
-conventions."
+- The sentence_word relationship taught me the difference between knowing a concept and applying it. Many-to-many with a pivot table is a standard database pattern. But in D2, we implemented it with a SentenceWord model class, which was unnecessary and introduced complexity. Laravel's belongsToMany() with a plain pivot table is both simpler and more correct. The lesson learned was: "know your framework's conventions."
 
-I would also invest earlier in database factories and seeders. Realistic test data
-(multiple courses, units, sentences with words and submissions across multiple users)
-makes testing much more meaningful. Seeding an empty database with one of each resource
-type reveals far fewer bugs than seeding realistic volumes.
+- As we had to pivot from Nestjs to Laravel half-way through the course, I would like to spend more time in researching and prototyping before fully committing to a technology. If we had prototyped the main functionality in nestjs before committing to it, we would have not lost so much time and energy on building something which we had to abandon after D4.
 
 ---
 
@@ -130,15 +115,12 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-The feedback cycle across deliverables was the most valuable aspect of the project
-format. Each meeting gave specific, actionable points. The second meeting's feedback
-on the sentence_word relationship was technically correct and pushed us to understand
-Eloquent pivot behavior properly, which later made implementing the quiz logic simpler.
+- The feedback was the most valuable aspect of the project. I am not from Computer Science background so all I knew was what I learned on my own from Youtube and blogs. In the feedback sessions, I understood how a milestone is evaluated, what important questions need to be asked after we are done with a milestone and also we should look for other alternatives and see if they are efficient.
 
-The most difficult part was the early conceptual confusion between "endpoints" and
-"resources." It took until D3 feedback to fully internalize that `/languages` is a
-resource (a noun you manipulate), not an endpoint that triggers a function. Once that
-shift happened, the rest of the API design followed naturally.
+- For me the most difficult part was the confusion between "endpoints" and
+"resources." It took until D3 feedback to fully understand that `/languages` is a resource (a noun you manipulate), not an endpoint that triggers a function.
+
+- I for the first time saw how documentation happens within the code. Previously I used to read Swagger API docs and thought it might be some manual work. But Scramble in Laravel showed how API docs are generated dynamically.
 
 ---
 
@@ -158,14 +140,9 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-The course has excellent alignment between theory (REST constraints) and practice
-(building an actual API across four deliverables with a real frontend and deployed
-service). Few courses bridge the theory-practice gap this well.
+- For me the course bridged a lot of gaps in my understanding of how the APIs are created and used. Going from discussions to finally deploying the api and then being able to access it over the internet was a happy moment for me as it showed we learned and achieved something.
 
-A suggestion: add a brief session on common API anti-patterns (verb-based URLs,
-server-side session state, fat controllers) before D3. Understanding what not to
-do is often more actionable than understanding what to do, especially for developers
-who have only built MVC web apps before this course.
+- I would suggest that there should be additional reading material and additional exercise tasks especially around the topics of D3 and D4. It would improve understanding of students like myself who are self taught.
 
 ---
 
