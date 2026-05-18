@@ -69,6 +69,8 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 :pencil2: *Write here your text*
 
+Our project has all the components set up and can allow additional features without changing anything major. Improvements can be made in terms of both user-friendly and technical features. For example, what I feel is that our project, being a university course project, lacks some essential user features which a typical Learning Management System (LMS) should have, like allowing collaboration in course design or having multiple contributors/teachers for a course. But currently, we have a one-to-one relationship between courses and teachers. Also, as we know, nowadays we can integrate AI into everything. So, I think in the future we can have a recommender system which could track the performance of students over different courses and units, so areas/topics could be identified that need more attention. Also, we can have a more persistent storage to store the user states. Currently, refreshing the page while doing the quiz will restart the quiz, which should not be the case. 
+
 ---
 
 ## Lessons learnt
@@ -109,6 +111,8 @@ Comment where you encountered the main difficulties while doing your project wor
 ---
 
 :pencil2: *Write here your text*
+
+I think the most familiar part of this project was defining data models and the relationships between multiple tables, which took less time once we had decided what resources we wanted to have in our project. The part where we added a persistent storage for user states was also something meaningful in terms of a Learning Management System. Also, the most challenging thing which I found was deployment. The instructions in Exercise 3 were unclear. And this thing was something new. In our recent Distributed Systems course, we used Docker, but had our system locally run; this project, on the contrary, required a public URL.
 
 ---
 
