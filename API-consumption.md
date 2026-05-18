@@ -272,7 +272,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 Beyond direct API mapping, the client adds/allows:
 
-**Bulk Upload**:
+**Asynchronous Bulk File Upload**: Teachers can upload sentences in bulk, i.e. a plain .txt file containing newline-delimited sentences (one per line), to bypass manual data entry. Upon upload, the client immediately receives a non-blocking 202 Accepted response with a toast notification, allowing the teacher to continue using the application without waiting. On the backend, the payload is pushed to a dedicated Laravel queue job (ProcessBulkUploadJob) handled sequentially by an asynchronous queue worker (artisan queue:work). This architecture eliminates client-side wait times, prevents server timeouts, and insulates the system from resource spikes during heavy file I/O operations.
 
 **Pinia Quiz Store** (`stores/quiz.js`): Manages quiz session state entirely client-side —
 tracks current question index, accumulates submission results, and computes running average
