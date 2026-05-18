@@ -78,14 +78,16 @@ For project structure best practices, see:
 | Unit | `GET /api/units/{unit}` | Single unit | GET |
 | Unit | `PATCH /api/units/{unit}` | Update unit | PATCH |
 | Unit | `DELETE /api/units/{unit}` | Delete unit | DELETE |
-| Sentences (by unit) | `GET /api/units/{unit}/sentences` | Sentences in a unit | GET |
-| Sentences (by unit) | `POST /api/units/{unit}/sentences` | Create sentence + words | POST |
+| Sentence (by unit) | `GET /api/units/{unit}/sentences` | Sentences in a unit | GET |
+| Sentence (by unit) | `POST /api/units/{unit}/sentences` | Create sentence + words | POST |
+| Sentence (by unit) | `POST /api/units/{unit}/sentences/upload` | Upload sentences in bulk (.txt file) | POST |
 | Sentence | `PATCH /api/sentences/{sentence}` | Update sentence | PATCH |
 | Sentence | `DELETE /api/sentences/{sentence}` | Delete sentence | DELETE |
+| Sentence | `POST /api/units/{unit}/sentences/preview` | Get tokenized and translated sentence without saving to database | POST |
 | Word | `PATCH /api/words/{word}` | Update word | PATCH |
 | Word | `DELETE /api/words/{word}` | Delete word | DELETE |
-| Submissions | `GET /api/submissions` | All submissions for auth user | GET |
-| Submissions | `POST /api/submissions` | Submit a quiz answer | POST |
+| Submission | `GET /api/submissions` | All submissions for auth user | GET |
+| Submission | `POST /api/submissions` | Submit a quiz answer | POST |
 | Submission | `GET /api/submissions/{submission}` | Single submission | GET |
 | Submission | `DELETE /api/submissions/{submission}` | Delete submission | DELETE |
 | Auth | `POST /api/login` | Obtain token | POST |
