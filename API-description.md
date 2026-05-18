@@ -173,6 +173,17 @@ The system follows a hierarchical relationship:
 
 <img width="506" height="629" alt="diagram" src="https://github.com/user-attachments/assets/8f2c20dd-efc3-4b3c-b31a-8678bc73dbda" />
 
+```mermaid
+erDiagram
+    Language ||--o{ Course : "source/target language"
+    User ||--o{ Course : "created_by"
+    Course ||--o{ Unit : "has"
+    Unit ||--o{ Sentence : "has"
+    Unit ||--o{ Submission : "tracks"
+    Sentence ||--|{ sentence_word : "breaks down into"
+    Word ||--|{ sentence_word : "referenced in"
+    User ||--o{ Submission : "submits"
+```
 
 
 ---
