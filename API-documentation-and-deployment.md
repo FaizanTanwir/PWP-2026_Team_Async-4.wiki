@@ -162,18 +162,6 @@ List all components you are using and a description of the role and functionalit
 | **PhpMyAdmin** | Web-based MySQL GUI for database inspection | Dev-only convenience | TablePlus, DBeaver |
 | **L5-Swagger** | Generates OpenAPI 3.0 docs from PHP annotations | Documentation — enables live API explorer | Scribe, Postman |
 
-|**Component** | **Role**|**Necessity**|**Alternatives**|
-|:------: |:----------:|:----------------:|:----------------:|
-|NestJS|Backend Framework|Essential for creating a scalable, maintainable, and typed API using TypeScript.|Express.js, Laravel|
-|PostgreSQL|Relational Database|Necessary for handling complex relationships between data (e.g., Sentences linked to Words).|MySQL|
-|TypeORM|Object-Relational Mapper|Simplifies database interactions|Write sql queries in code|
-|Passport & JWT|Authentication Layer|Crucial for user privacy and ensuring that students can only access their own practice history.|OAuth, Firebase Auth|
-|LibreTranslate|Translation Service|generates the dictionary from raw sentences automatically.|Google Translate API, OpenAI|
-|Swagger (OpenAPI)|Documentation & Testing|Allows the frontend team to test endpoints without writing code and provides a "live" manual.|Postman|
-|Ngrok|Secure Tunneling|Allows remote team members to test the API running on a local Kali Linux machine without deployment.|Cloudflare or university resources|
-|Class-Validator / Transformer|Data Validation|Prevents corrupted or malicious data from entering the database|Manual if/else checks|
-|Docker & Docker Compose|Containerization Platform|It ensures the PostgreSQL database and LibreTranslate API are identical across all 4 developers' machines,|Kubernetes or local installation, VMs|
-
 ---
 
 ## Deployment
