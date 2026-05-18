@@ -632,7 +632,7 @@ to only the required language pairs.
 
 ---
 Claude (Anthropic) was used to help write, structure, and format this wiki section.
-Implementation code, architectural decisions, and tool choices are the team's own work.
+Implementation code, architectural decisions, and tool choices are the team's own work. Gemini is used for code cleaning and debugging issues mainly related to CORS as API and frontend are deployed on different servers. It was also used for debugging docker container issues on VPS.
 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
