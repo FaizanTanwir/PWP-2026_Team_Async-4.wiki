@@ -99,6 +99,48 @@ You must provide an architecture diagram of the system ready for production depl
 
 :pencil2: *Add your diagram here*
 
+```text
+┌─────────────────────────────────────────────┐
+                │              Production Server (VM)          │
+                │                                              │
+Browser/Client    │  ┌─────────────────────────────────────┐    │
+────────────────► │  │  Nginx Proxy Manager  (port 80/443) │    │
+HTTPS (443)       │  │  - TLS termination (Let's Encrypt)  │    │
+│  │  - Reverse proxy                    │    │
+│  └────────────────┬────────────────────┘    │
+│                   │ HTTP (port 8000)         │
+│  ┌────────────────▼────────────────────┐    │
+│  │  Laravel App Container              │    │
+│  │  - PHP 8.2 + php artisan serve      │    │
+│  │  - Port: 8000                       │    │
+│  │  - Laravel 11 REST API              │    │
+│  │  - Laravel Sanctum (auth)           │    │
+│  │  - Spatie Permissions (RBAC)        │    │
+│  │  - Filament Admin Panel             │    │
+│  └──────┬──────────────┬──────────────┘    │
+│         │              │                     │
+│  MySQL  │  HTTP        │  Docker Network     │
+│  (3306) │  (5000)      │  (linguist_network) │
+│  ┌──────▼──┐   ┌──────▼──────────────┐     │
+│  │  MySQL  │   │  LibreTranslate      │     │
+│  │  8.0    │   │  (port 5000)         │     │
+│  │  Data   │   │  en, fi, de, ur      │     │
+│  │  Volume │   └─────────────────────┘     │
+│  └─────────┘                                │
+│                                              │
+│  ┌─────────────────────────────────────┐    │
+│  │  PhpMyAdmin (port 9000) — dev only   │    │
+│  └─────────────────────────────────────┘    │
+│                                              │
+│  ┌─────────────────────────────────────┐    │
+│  │  Supervisor (process monitor)        │    │
+│  │  - Monitors: php artisan serve       │    │
+│  │  - Monitors: php artisan queue:work  │    │
+│  │  - Auto-restarts on crash            │    │
+│  └─────────────────────────────────────┘    │
+└─────────────────────────────────────────────┘
+```
+
 ```mermaid
 graph TB
     subgraph VM [Production Server VM]
@@ -126,7 +168,8 @@ graph TB
     Queue -->|HTTP /translate| LT
 ```
 
-
+All services communicate within an isolated Docker bridge network (`linguist_network`).
+Only ports 80, 443 (Nginx), and 81 (Nginx admin) are exposed externally.
 
 ---
 
