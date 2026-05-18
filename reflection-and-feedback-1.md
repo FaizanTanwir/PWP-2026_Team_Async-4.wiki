@@ -57,7 +57,8 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 </summary>
 
 <bloquote>
-Explain how you would improve your RESTful API and your client application. Try to develop the ideas, and explain why each improvement is needed
+Explain how you would improve your RESTful API and your client application. Try to develop the ideas, and explain why each improvement is needed.
+
 
 </bloquote>
 
@@ -66,9 +67,10 @@ Explain how you would improve your RESTful API and your client application. Try 
 ---
 
 
-
-:pencil2: *Write here your text*
-
+There are a few things that I'd improve:
+1. First would be that currently we don't have any navigable links in every response, so that a client could find the further resources from a single entry. 
+2. Secondly, right now, when a client performs the quiz, if there's a slight mistake, the validator/submission controller marks it entirely incorrect. We can add fuzzy logic to check the percentage of correction and mark accordingly.
+3. Thirdly, we could also provide pronunciation, so that the user can record the pronunciation and the validator checks the accuracy. 
 ---
 
 ## Lessons learnt
@@ -86,8 +88,7 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-
-:pencil2: *Write here your text*
+I would have spent a few weeks just making my basics strong. I learned experience in reusable components, create and modify database based on the needs. Setting up routing and organizing the project into pages and components. I also learned how to connect the frontend to backend APIs, handle user roles (Student, Teacher, and Admin). In addition, I improved my skills in using [GitHub] for collaboration and Postman for testing APIs.
 
 ---
 
@@ -108,7 +109,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+The part where we had to do the deployment exercise, struggled with docker as well as designing the logic for automatic question generation and role-based access control, how the backend API would generate Finnish translations and practice questions, and how different users (Student, Teacher, and Admin) would see different features. The easy part was setting up the Vue frontend and page structure in Figma, Setting up pages such as Login, Home, Units, and Practice was straightforward because each page had a clear purpose.
 
 ---
 
@@ -128,7 +129,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+Overall, the project was thorough and covered different areas and had a well-planned timeline. The text tutorials sometimes were difficult to understand. Video tutorials would have been more helpful.  
 
 ---
 
