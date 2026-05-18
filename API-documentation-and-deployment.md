@@ -162,8 +162,9 @@ List all components you are using and a description of the role and functionalit
 | **Docker & Compose** | Containerizes all services; ensures reproducible environments | Core — dev/prod parity | Kubernetes (overkill at this scale) |
 | **Supervisor** | Process monitor inside the container; restarts `artisan serve` and `queue:work` if they crash | Required for production reliability | systemd, PM2 |
 | **PHPUnit** | PHP testing framework; runs Feature and Unit tests | Core — validates API correctness | Pest PHP |
+| **Laravel Pint** | Opinionated PHP code style fixer (Linting) | Required — ensures clean, PSR-12+ code | PHP-CS-Fixer |
 | **PhpMyAdmin** | Web-based MySQL GUI for database inspection | Dev-only convenience | TablePlus, DBeaver |
-| **L5-Swagger** | Generates OpenAPI 3.0 docs from PHP annotations | Documentation — enables live API explorer | Scribe, Postman |
+| **Scramble** | Automatic OpenAPI documentation for Laravel | Documentation — zero-annotation API docs | L5-Swagger, Scribe |
 
 ---
 
