@@ -140,38 +140,49 @@ The Async-Linguist API is centered around the transition from static linguistic 
 
 ### 2.1 Definition of Concepts
 
-**User:** Represents any registered individual. Using Role-Based Access Control (RBAC), users are classified into Admins (site owners), Teachers (who create and curate content) and Students (who engage with practice sessions).
 
-**Language:** An entity defining the linguistic context (e.g., Finnish, Urdu, English) using ISO codes.
+**User** — A registered individual. Holds: `name`, `email`, `password`, role assignment.
+Roles (`teacher`, `student`) are managed via Role-Based Access Control and determine
+which API operations are permitted.
 
-**Course:** A curriculum created by a teacher. It defines a language pair: a Source (base) language and a Target language (language to learn by the end of the course).
+**Language** — A natural language. Holds: `name` (e.g., "Finnish"), `code` (ISO 639-1,
+e.g., "fi"). Serves as both the source (learner's known language) and target (language
+being learned) on a Course.
 
-**Unit:** A thematic module within a course (e.g., "At the Airport"). It serves as the primary grouping for learning materials.
+**Course** — A bilingual learning path created by a Teacher. Holds: `title`,
+`source_language_id`, `target_language_id`, `created_by_id`. A Course groups Units
+and defines the two languages involved.
 
-**Sentence:** The central unit of instruction. It consists of paired text in both the source and target languages. A sentence is linked to a specific Unit and linked to the User who created it for audit.
+**Unit** — A thematic chapter within a Course (e.g., "At the Airport", "Shopping").
+Holds: `title`, `course_id`. Groups Sentences for a focused topic area.
 
-**Word:** A granular linguistic component extracted from a sentence. It includes the term itself, its lemma (root form), and its specific translation.
+**Sentence** — The core learning item. A bilingual pair: `text_source` (in the learner's
+known language) and `text_target` (in the target language). Holds: `unit_id`, `user_id`.
+Connected to multiple Words via a many-to-many relationship.
 
-**Submission:** A record of a student's interaction with the API. It captures the dynamic nature of the pedagogy by storing the specific question type generated (e.g., MCQ, scramble), the student's response, and a calculated accuracy score.
+**Word** — A vocabulary entry extracted from a Sentence. Holds: `term` (surface form,
+e.g., "bin"), `lemma` (dictionary form, e.g., "sein"), `translation` (e.g., "am"),
+`language_id`. A Word can appear in multiple Sentences; a Sentence contains multiple Words.
+
+**Submission** — A record of a student's quiz answer. Holds: `user_id`, `unit_id`,
+`type` (exercise type: mcq, translation, scramble), `question_text`, `provided_answer`,
+`correct_answer`, `accuracy` (decimal 0–100). Captures both the dynamic question generated
+and the student's response, enabling longitudinal tracking.
+
 
 ### 2.2 Relations Among Concepts
 The system follows a hierarchical relationship:
 
-* A User (Teacher) can create and manage multiple Courses.
-
-* A Course is defined by exactly two Languages (Source and Target).
-
-* A Course can contain many Units, but a Unit belongs to only one Course.
-
-* A Unit acts as a container for multiple Sentences.
-
-* There is a Many-to-Many relationship between Sentences and Words: a single sentence is composed of many words, and a specific word can appear in multiple sentences across different units.
-
-* A Submission connects a User (Student) to a Unit. It represents a snapshot of a practice attempt, linking to a student's performance.
+- One Language is used in many Courses (as source or target language).
+- One Course belongs to one Teacher (User) and contains many Units.
+- One Unit belongs to one Course; it contains many Sentences and receives many Submissions.
+- One Sentence belongs to one Unit and is related to many Words (**many-to-many** via the
+  `sentence_word` pivot table — no intermediate model class is needed).
+- One Word belongs to one Language and appears in many Sentences.
+- One Submission belongs to one User and one Unit.
 
 ### 2.3 Conceptual Model Diagram
 
-<img width="506" height="629" alt="diagram" src="https://github.com/user-attachments/assets/8f2c20dd-efc3-4b3c-b31a-8678bc73dbda" />
 
 ```mermaid
 erDiagram
