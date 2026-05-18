@@ -196,6 +196,8 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 ### 2.1 Addressability
 
 Every resource is uniquely identifiable by its URI. The hierarchy mirrors the data model:
+
+```text
 /api/languages                          ← Language collection
 /api/languages/1                        ← Specific language
 /api/languages/1/courses                ← Courses belonging to language 1
@@ -205,6 +207,8 @@ Every resource is uniquely identifiable by its URI. The hierarchy mirrors the da
 /api/sentences/12                       ← Specific sentence
 /api/words/45                           ← Specific word
 /api/submissions                        ← Submissions of authenticated user
+```
+
 
 **Collection resources** (e.g., `/api/languages`) represent the full set of that resource type.
 **Instance resources** (e.g., `/api/languages/1`) represent a single addressable entity.
