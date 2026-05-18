@@ -97,26 +97,6 @@ For project structure best practices, see:
 ---
 
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|**Languages**|`/languages`|Manage target/source languages|`GET`, `POST`, `PATCH`, `DELETE`|Yes|
-|**Courses**|`/courses`|Collections of units for a language|`GET`, `POST`, `PATCH`, `DELETE`|Yes|
-|**Units**|`/units`|Chapters within a course|`GET`, `POST`, `PATCH`, `DELETE`|Yes|
-|**Sentences**|`/sentences`|Learning material (Target/Source text)|`GET`, `POST`, `PATCH`, `DELETE`|Yes|
-|**Words**|`/words`|Dictionary terms and lemmas|`GET`, `POST`, `PATCH`, `DELETE`                      |Yes|
-|**Attempts**|`/attempts`|User speech recognition results/scores|`GET`, `POST`, `DELETE`|Yes|
-
-### Hierarchical Resource Map 
-
-|Endpoint| Method | Description |
-|-------- | ------- |  ------- |
-|`/languages/:id/courses`| `GET`, `POST`    | Access all learning paths belonging to a specific language.|
-| `/courses/:id/units` | `GET`, `POST`| Access thematic units/chapters within a specific course.|
-| `/units/:id/sentences` | `GET`, `POST`| Access all practice sentences belonging to a specific unit.|
-| `/units/:id/words` | `GET`, `POST`| Access all words belonging to a specific unit.|
-| `/sentences/:id/attempts` | `GET`, `POST`| Access all user speech attempts for a specific sentence.|
----
-
 ## Basic implementation
 <details>
 <summary>
@@ -212,6 +192,118 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 ---
 
 :pencil2: *Write your text here*
+
+### 2.1 Addressability
+
+Every resource is uniquely identifiable by its URI. The hierarchy mirrors the data model:
+/api/languages                          ← Language collection
+/api/languages/1                        ← Specific language
+/api/languages/1/courses                ← Courses belonging to language 1
+/api/courses/3                          ← Specific course (directly addressable)
+/api/courses/3/units                    ← Units within course 3
+/api/units/7/sentences                  ← Sentences within unit 7
+/api/sentences/12                       ← Specific sentence
+/api/words/45                           ← Specific word
+/api/submissions                        ← Submissions of authenticated user
+
+**Collection resources** (e.g., `/api/languages`) represent the full set of that resource type.
+**Instance resources** (e.g., `/api/languages/1`) represent a single addressable entity.
+**Nested collection resources** (e.g., `/api/languages/1/courses`) scope a collection to its parent,
+reflecting the natural hierarchy: a Course cannot exist without a Language.
+
+### 2.2 Uniform Interface
+
+HTTP methods are used with their standard semantic meaning, applied consistently across all resources:
+
+| Method | Semantics | Example |
+|---|---|---|
+| `GET` | Safe, idempotent retrieval — does not modify state | `GET /api/courses/3/units` returns all units |
+| `POST` | Creates a new resource; not idempotent | `POST /api/units/7/sentences` creates a sentence |
+| `PATCH` | Partial update of an existing resource | `PATCH /api/sentences/12` updates only supplied fields |
+| `DELETE` | Removes a resource permanently | `DELETE /api/words/45` removes the word |
+
+**Per-resource method behavior:**
+
+`GET /api/languages` — returns `200 OK` with JSON array; no authentication required (public content).
+
+`POST /api/languages` — requires `teacher` role; validates `{name, code}`; returns `201 Created`
+with the new resource; returns `422 Unprocessable Entity` on validation failure; returns
+`409 Conflict` if code already exists.
+
+`GET /api/units/{unit}/sentences` — requires authentication; returns `200 OK` with sentences
+and embedded words; returns `404 Not Found` if unit does not exist.
+
+`POST /api/units/{unit}/sentences` — requires `teacher` role; accepts
+`{text_source, text_target, words: [{term, lemma, translation}]}`; triggers LibreTranslate
+call if `text_target` is absent; returns `201 Created`.
+
+`PATCH /api/sentences/{sentence}` — requires `teacher` role; accepts any subset of sentence fields;
+returns `200 OK` with updated resource; returns `403 Forbidden` if user is not a teacher.
+
+`DELETE /api/sentences/{sentence}` — requires `teacher` role; returns `204 No Content`;
+cascades to associated `sentence_word` pivot rows.
+
+`POST /api/submissions` — requires `student` role; accepts
+`{unit_id, sentence_id, type, provided_answer}`; server computes `accuracy` and
+`correct_answer`; returns `201 Created` with the scored result.
+
+### 2.3 Statelessness
+
+The server maintains no client session state. Every request must be self-contained.
+Authentication is achieved via **Laravel Sanctum bearer tokens**: the client sends
+`Authorization: Bearer <token>` with every request. The server validates the token
+from the `personal_access_tokens` database table on each request — no session cookies,
+no server-side session storage.
+
+Example: A student submitting a quiz answer sends:
+POST /api/submissions HTTP/1.1
+Authorization: Bearer 3|abc123...
+Content-Type: application/json
+{"unit_id": 7, "sentence_id": 12, "type": "translation", "provided_answer": "Ich habe Hunger"}
+The server extracts user identity from the token, validates, scores, and stores the submission
+entirely from the information in this single request.
+
+### 2.4 Connectedness
+
+API responses include related resource identifiers and, where appropriate, hypermedia links,
+allowing clients to navigate the resource graph without hardcoding URIs.
+
+**Example — Course resource response:**
+```json
+{
+  "id": 3,
+  "title": "Finnish for Beginners",
+  "source_language_id": 1,
+  "target_language_id": 2,
+  "created_by_id": 5,
+  "links": {
+    "self": "/api/courses/3",
+    "units": "/api/courses/3/units",
+    "source_language": "/api/languages/1",
+    "target_language": "/api/languages/2"
+  }
+}
+```
+
+**Example — Sentence resource response:**
+```json
+{
+  "id": 12,
+  "text_source": "I am very hungry",
+  "text_target": "Ich habe sehr viel Hunger",
+  "unit_id": 7,
+  "words": [...],
+  "links": {
+    "self": "/api/sentences/12",
+    "unit": "/api/units/7"
+  }
+}
+```
+
+Clients can follow `links.units` from a course to reach its units, then `links` in a unit
+to reach its sentences, without constructing URLs themselves.
+
+---
 
 - **Addressability:** Every resource in the API is uniquely identified by a URI. For example, a specific unit is addressable at `/units/5`.
 - **Uniform Interface:** We use standard HTTP methods according to their semantic meaning: `GET` for safe retrieval, `POST` for creation, `PATCH` for partial updates, and `DELETE` for removal. We use standard HTTP status codes (201 Created, 204 No Content, 404 Not Found) to communicate state.
