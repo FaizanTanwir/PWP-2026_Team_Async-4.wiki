@@ -99,7 +99,17 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: *Write here your text*
+The sentence_word relationship taught me the difference between knowing a concept and
+applying it. Many-to-many with a pivot table is a standard database pattern; I knew
+it abstractly. But in D2, we implemented it with a SentenceWord model class, which
+was unnecessary and introduced complexity. Laravel's belongsToMany() with a plain
+pivot table is both simpler and more correct. The lesson was: "know your framework's
+conventions."
+
+I would also invest earlier in database factories and seeders. Realistic test data
+(multiple courses, units, sentences with words and submissions across multiple users)
+makes testing much more meaningful. Seeding an empty database with one of each resource
+type reveals far fewer bugs than seeding realistic volumes.
 
 ---
 
@@ -120,7 +130,15 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+The feedback cycle across deliverables was the most valuable aspect of the project
+format. Each meeting gave specific, actionable points. The second meeting's feedback
+on the sentence_word relationship was technically correct and pushed us to understand
+Eloquent pivot behavior properly, which later made implementing the quiz logic simpler.
+
+The most difficult part was the early conceptual confusion between "endpoints" and
+"resources." It took until D3 feedback to fully internalize that `/languages` is a
+resource (a noun you manipulate), not an endpoint that triggers a function. Once that
+shift happened, the rest of the API design followed naturally.
 
 ---
 
@@ -140,7 +158,14 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+The course has excellent alignment between theory (REST constraints) and practice
+(building an actual API across four deliverables with a real frontend and deployed
+service). Few courses bridge the theory-practice gap this well.
+
+A suggestion: add a brief session on common API anti-patterns (verb-based URLs,
+server-side session state, fat controllers) before D3. Understanding what not to
+do is often more actionable than understanding what to do, especially for developers
+who have only built MVC web apps before this course.
 
 ---
 
