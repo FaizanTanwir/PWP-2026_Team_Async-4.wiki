@@ -175,11 +175,18 @@ Tests are written with **PHPUnit** and reside in `laravel-api/tests/`.
 - `tests/Feature/` — HTTP-level integration tests that exercise full request/response cycles.
 - `tests/Unit/` — Isolated tests for service classes and models.
 
-Run tests:
+Run tests when in docker environment:
 ```bash
 docker exec linguist_app php artisan test
 # With coverage:
 docker exec linguist_app php artisan test --coverage
+```
+
+Run tests when in local development environment:
+```bash
+php artisan test
+# With coverage:
+php artisan test --coverage
 ```
 
 Key scenarios tested: successful CRUD for all resources, 404 on missing resource,
