@@ -101,9 +101,9 @@ You must provide an architecture diagram of the system ready for production depl
 ```mermaid
 graph TB
     subgraph VM [Production Server VM]
-        Nginx[Nginx Proxy Manager <br> Port 80/443]
         
         subgraph DN [Docker Network: linguist_network]
+            Nginx[Nginx Proxy Manager <br> Port 80/443]
             Laravel[Laravel App Container <br> Port 8000]
             MySQL[(MySQL 8.0 <br> Port 3306)]
             LT[LibreTranslate <br> Port 5000]
