@@ -88,7 +88,7 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-I would have spent a few weeks just making my basics strong. I learned experience in reusable components, create and modify database based on the needs. Setting up routing and organizing the project into pages and components. I also learned how to connect the frontend to backend APIs, handle user roles (Student, Teacher, and Admin). In addition, I improved my skills in using [GitHub] for collaboration and Postman for testing APIs.
+I would have spent a few weeks just making my basics strong. I learned experience in reusable components, create and modify database based on the needs. Setting up routing and organizing the project into pages and components. I also learned how to connect the frontend to backend APIs, handle user roles (Student, Teacher, and Admin). In addition, I improved my skills in using GitHub for collaboration and Postman for testing APIs.
 
 ---
 
