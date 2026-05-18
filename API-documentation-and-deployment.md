@@ -100,6 +100,35 @@ You must provide an architecture diagram of the system ready for production depl
 
 <img width="506" alt="diagram" src="https://i.ibb.co/tM0FP8WR/architecture-diagram.png" />
 
+```mermaid
+graph TB
+    subgraph VM [Production Server VM]
+        Nginx[Nginx Proxy Manager <br> Port 80/443]
+        
+        subgraph DN [Docker Network: linguist_network]
+            Laravel[Laravel App Container <br> Port 8000]
+            MySQL[(MySQL 8.0 <br> Port 3306)]
+            LT[LibreTranslate <br> Port 5000]
+            PMA[PhpMyAdmin <br> Port 9000 - dev only]
+        end
+        
+        subgraph OS [Host Level Processes]
+            Sup[Supervisor Monitor]
+            Serve[php artisan serve]
+            Queue[php artisan queue:work]
+        end
+    end
+
+    Client[Browser / Client] -->|HTTPS 443| Nginx
+    Nginx -->|HTTP 8000| Laravel
+    Laravel -->|Eloquent| MySQL
+    Laravel -->|HTTP /translate| LT
+    Laravel -.-> PMA
+    Sup -->|Manages| Serve
+    Sup -->|Manages| Queue
+```
+
+
 ---
 
 ### Tools description
