@@ -358,10 +358,11 @@ The actual frontend deployed, as per the wireframes, can also be seen here:
 <img  width="80%" alt="image" src="https://github.com/user-attachments/assets/a22012ee-a8a7-47d7-8ee9-ea2b665ec4fc" />
 
 **Student Layout:**
+<br><br>
 <img width="80%"  alt="image" src="https://github.com/user-attachments/assets/c45224fa-402a-4aee-a1f3-8a4db2b0adea" />
 <img width="80%"  alt="image" src="https://github.com/user-attachments/assets/5edaa9c5-0e0d-434c-9669-577e9c859949" />
 <img width="80%"  alt="image" src="https://github.com/user-attachments/assets/44a4783e-0d3a-4e3d-aaf6-9e3f140f9e7a" />
-<img width="80%"  alt="image" src="https://github.com/user-attachments/assets/00006002-9717-4ae1-87e7-560a65dbaff2" />
+
 
 # Auxiliary Service
 
