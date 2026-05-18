@@ -386,8 +386,8 @@ You must provide a description of the service. You must clarify which are the go
 :pencil2: *Write your description here*
 
 ---
-LibreTranslate is our auxiliary service, which runs as a Docker container (`linguist_translator`) within the same Docker
-network as the Laravel API. The Laravel `TranslationService` class encapsulates all
+LibreTranslate is our auxiliary service, which runs as a Docker container within the same Docker
+network (`linguist_network`) as the Laravel API. The Laravel `TranslationService` class encapsulates all
 communication with it, so no controller has direct knowledge of LibreTranslate.
 
 ### Idea and Justification
