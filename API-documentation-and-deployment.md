@@ -98,8 +98,6 @@ You must provide an architecture diagram of the system ready for production depl
 
 :pencil2: *Add your diagram here*
 
-<img width="506" alt="diagram" src="https://i.ibb.co/tM0FP8WR/architecture-diagram.png" />
-
 ```mermaid
 graph TB
     subgraph VM [Production Server VM]
@@ -148,6 +146,21 @@ List all components you are using and a description of the role and functionalit
 ---
 
 :pencil2: *Add your text here*
+
+| Component | Role | Necessity | Alternatives |
+|---|---|---|---|
+| **Laravel 11** | PHP backend framework; implements REST API, auth, business logic, ORM | Core — defines the API | Symfony, Lumen |
+| **MySQL 8.0** | Relational database storing all resource state | Core — persistent storage | PostgreSQL, MariaDB |
+| **Laravel Sanctum** | Token-based API authentication | Core — secures the API | Laravel Passport (OAuth), JWT |
+| **Spatie Permission** | Role-based access control (teacher/student) | Core — enforces authorization | Custom middleware |
+| **Filament v3** | Admin panel for content management via web GUI | Useful — alternative to API for admin tasks | Nova, custom admin |
+| **LibreTranslate** | Self-hosted machine translation service | Core to automation — translates sentences | Google Translate API (costly, not self-hosted) |
+| **Nginx Proxy Manager** | Reverse proxy; terminates TLS; routes to Laravel; serves static assets | Required for production HTTPS | Caddy, raw Nginx config |
+| **Docker & Compose** | Containerizes all services; ensures reproducible environments | Core — dev/prod parity | Kubernetes (overkill at this scale) |
+| **Supervisor** | Process monitor inside the container; restarts `artisan serve` and `queue:work` if they crash | Required for production reliability | systemd, PM2 |
+| **PHPUnit** | PHP testing framework; runs Feature and Unit tests | Core — validates API correctness | Pest PHP |
+| **PhpMyAdmin** | Web-based MySQL GUI for database inspection | Dev-only convenience | TablePlus, DBeaver |
+| **L5-Swagger** | Generates OpenAPI 3.0 docs from PHP annotations | Documentation — enables live API explorer | Scribe, Postman |
 
 |**Component** | **Role**|**Necessity**|**Alternatives**|
 |:------: |:----------:|:----------------:|:----------------:|
