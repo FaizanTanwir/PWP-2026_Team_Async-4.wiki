@@ -377,7 +377,7 @@ integers without binding, ensuring consistent 404 handling throughout the API.
 
 ---
 
-### Schema Validation — Laravel Form Requests
+### Schema Validation — Inline Request Validation
 
 <details>
 <summary>
@@ -392,38 +392,28 @@ Write a short description of your JSON schemas, including key decision making fo
 
 :pencil2: *Write your text here*
 
-Incoming request bodies are validated using **Laravel Form Request** classes in
-`app/Http/Requests/`. Each endpoint has a dedicated Request class that defines
-validation rules, ensuring only semantically correct data reaches the controller.
+Instead of using external classes, we utilize Laravel's built-in `$request->validate()` method directly within our controller methods. This ensures that the JSON schema of the incoming request body is strictly enforced before any business logic is executed.
 
-Example — `StoreLanguageRequest`:
+- **Nested Object Validation:** For the words field, we use the `*` (asterisk) notation to validate that every item in the array contains the required nested fields (term, translation, etc.).
+
+- **Data Integrity:** We enforce string and array types to prevent the API from processing unexpected data types (like integers or booleans) where text is expected.
+
+- **Safety:** By assigning the result to a `$validated` variable, we ensure only the data that passed the schema check is used, protecting against "Mass Assignment" vulnerabilities.
+
+Example — `Sentence and Vocabulary Validation`:
 ```php
-public function rules(): array
-{
-    return [
-        'name' => ['required', 'string', 'max:255'],
-        'code' => ['required', 'string', 'max:10', 'unique:languages,code'],
-    ];
-}
+$validated = $request->validate([
+    'text_target'         => 'required|string',
+    'text_source'         => 'required|string',
+    'words'               => 'required|array|min:1',
+    'words.*.term'        => 'required|string',
+    'words.*.translation' => 'nullable|string',
+    'words.*.lemma'       => 'nullable|string',
+]);
 ```
 
-Example — `StoreSentenceRequest`:
-```php
-public function rules(): array
-{
-    return [
-        'text_source'         => ['required', 'string', 'max:1000'],
-        'text_target'         => ['nullable', 'string', 'max:1000'],
-        'words'               => ['required', 'array', 'min:1'],
-        'words.*.term'        => ['required', 'string', 'max:255'],
-        'words.*.lemma'       => ['nullable', 'string', 'max:255'],
-        'words.*.translation' => ['nullable', 'string', 'max:255'],
-    ];
-}
-```
 
-Validation failures return `422 Unprocessable Entity` with a structured error body
-listing each field's violations.
+If the incoming JSON does not match this schema, Laravel automatically throws a `ValidationException`. The API then returns a `422 Unprocessable Entity` response, containing a structured JSON object that details exactly which fields failed and why.
 
 
 ---
