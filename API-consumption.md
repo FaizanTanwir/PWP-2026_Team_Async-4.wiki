@@ -637,8 +637,8 @@ Implementation code, architectural decisions, and tool choices are the team's ow
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Frontend UI/UX & Documentation: Vue 3 component architecture, Tailwind/DaisyUI styling, Wireframes, and the Screen Workflow diagrams.|Arshman Tariq|14h| 
+|Client logic & State Architecture: Integrated Pinia stores with the API, implemented Error Handling, and handled "Complexity/Features" (e.g., File parsing logic).|Atif Bashir|9h| 
+|Cloud Infrastructure & Deployment: Production VPS setup, Docker restart policies, SSL management via NPM, and frontend deployment on Render.|Muhammad Bilal|12h| 
+|Auxiliary Service Orchestration: Developed the Laravel-to-LibreTranslate bridge, background job logic for word breakdowns, and the Communication Diagram.|Muhammad Faizan Tanveer|9h| 
 |||| 
