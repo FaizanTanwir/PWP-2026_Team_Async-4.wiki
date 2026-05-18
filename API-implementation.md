@@ -54,6 +54,49 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
+The API is implemented in **Laravel 11 (PHP)** and follows a resource-oriented architecture
+with nested routes reflecting the data hierarchy. All routes are prefixed `/api/`.
+
+For project structure best practices, see:
+[Laravel Application Structure](https://laravel.com/docs/11.x/structure) and
+[Laravel Best Practices](https://github.com/alexeymezenin/laravel-best-practices).
+
+### Resource Table
+
+| Resource | URL | Description | Methods |
+|---|---|---|---|
+| Languages | `GET /api/languages` | All languages | GET |
+| Language | `GET /api/languages/{language}` | Single language | GET |
+| Languages | `POST /api/languages` | Create language | POST |
+| Language | `PATCH /api/languages/{language}` | Update language | PATCH |
+| Language | `DELETE /api/languages/{language}` | Delete language | DELETE |
+| Courses (by language) | `GET /api/languages/{language}/courses` | Courses for a language | GET |
+| Courses (by language) | `POST /api/languages/{language}/courses` | Create course | POST |
+| Course | `GET /api/courses/{course}` | Single course | GET |
+| Course | `PATCH /api/courses/{course}` | Update course | PATCH |
+| Course | `DELETE /api/courses/{course}` | Delete course | DELETE |
+| Units (by course) | `GET /api/courses/{course}/units` | Units in a course | GET |
+| Units (by course) | `POST /api/courses/{course}/units` | Create unit | POST |
+| Unit | `GET /api/units/{unit}` | Single unit | GET |
+| Unit | `PATCH /api/units/{unit}` | Update unit | PATCH |
+| Unit | `DELETE /api/units/{unit}` | Delete unit | DELETE |
+| Sentences (by unit) | `GET /api/units/{unit}/sentences` | Sentences in a unit | GET |
+| Sentences (by unit) | `POST /api/units/{unit}/sentences` | Create sentence + words | POST |
+| Sentence | `PATCH /api/sentences/{sentence}` | Update sentence | PATCH |
+| Sentence | `DELETE /api/sentences/{sentence}` | Delete sentence | DELETE |
+| Word | `PATCH /api/words/{word}` | Update word | PATCH |
+| Word | `DELETE /api/words/{word}` | Delete word | DELETE |
+| Submissions | `GET /api/submissions` | All submissions for auth user | GET |
+| Submissions | `POST /api/submissions` | Submit a quiz answer | POST |
+| Submission | `GET /api/submissions/{submission}` | Single submission | GET |
+| Submission | `DELETE /api/submissions/{submission}` | Delete submission | DELETE |
+| Auth | `POST /api/login` | Obtain token | POST |
+| Auth | `POST /api/register` | Register user | POST |
+| Auth | `POST /api/logout` | Revoke token | POST |
+
+---
+
+
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
 |**Languages**|`/languages`|Manage target/source languages|`GET`, `POST`, `PATCH`, `DELETE`|Yes|
