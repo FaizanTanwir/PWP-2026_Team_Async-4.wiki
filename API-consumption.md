@@ -553,8 +553,7 @@ Response `200 OK`:
 There are no `PATCH`/`DELETE` operations because translations are stateless computations,
 not persistent resources. No HATEOAS links are present.
 
-**Why this classification is acceptable for our use case:** We use LibreTranslate purely
-as a computation service — we send text and receive a translation. We do not need to
+We use LibreTranslate purely as a computation service — we send text and receive a translation. We do not need to
 update or delete translations (we store and manage the results ourselves in the Laravel
 database). The stateless RPC-style interface is appropriate for this auxiliary role.
 
