@@ -90,7 +90,7 @@ AsyncLinguist operates as one component in a larger ecosystem:
 | **Vue 3 Web Client** | Browser-based SPA used by teachers and students; communicates with the API over HTTPS using bearer tokens |
 | **LibreTranslate** | Self-hosted translation engine called by the API to auto-translate sentences and generate vocabulary; runs as a separate Docker service |
 | **MySQL Database** | Persists all resource state |
-| **Nginx Proxy Manager** | Terminates HTTPS and routes requests to the API in production |
+| **Nginx Proxy Manager** | Acts as a Reverse Proxy and Load Balancer. It manages SSL/TLS termination (via Let's Encrypt), provides a secure layer between the public internet and the private Docker network, and handles domain-based routing to direct traffic to the Laravel API or other internal services. |
 
 The API does not generate HTML. All presentation logic is the client's responsibility.
 The API is responsible for: authenticating and authorizing requests, managing resource
