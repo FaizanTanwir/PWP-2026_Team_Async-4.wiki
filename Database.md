@@ -79,119 +79,99 @@ For example, a teacher can create a course and add sentences using the web inter
 
 # Main Concepts and Relations
 
-The API is built around a set of related concepts that represent the structure of the language learning system.
+The AsyncLinguist database is implemented in **MySQL 8.0** using **Laravel Eloquent ORM**.
+Schema migrations are version-controlled under `laravel-api/database/migrations/`.
 
 ## Main Concepts
 
-### User
-A person who uses the system.
 
-Users can have different roles:
+#### `users`
+| Column | Type | Constraints |
+|---|---|---|
+| id | BIGINT UNSIGNED | PK, AUTO_INCREMENT |
+| name | VARCHAR(255) | NOT NULL |
+| email | VARCHAR(255) | NOT NULL, UNIQUE |
+| email_verified_at | DATETIME | NULLABLE |
+| password | VARCHAR(255) | NOT NULL |
+| remember_token | VARCHAR(100) | NULLABLE |
+| created_at | DATETIME | NOT NULL |
+| updated_at | DATETIME | NOT NULL |
 
-- **Admin:** Manages users and the overall system.
-- **Teacher:** Creates courses, units, and sentences.
-- **Student:** Completes exercises and submits answers.
+#### `languages`
+| Column | Type | Constraints |
+|---|---|---|
+| id | BIGINT UNSIGNED | PK, AUTO_INCREMENT |
+| name | VARCHAR(255) | NOT NULL |
+| code | CHAR(10) | NOT NULL, UNIQUE |
+| created_at | DATETIME | NOT NULL |
+| updated_at | DATETIME | NOT NULL |
 
-A user can create courses, add sentences, and submit exercise answers.
+#### `courses`
+| Column | Type | Constraints |
+|---|---|---|
+| id | BIGINT UNSIGNED | PK, AUTO_INCREMENT |
+| title | VARCHAR(255) | NOT NULL |
+| source_language_id | BIGINT UNSIGNED | FK → languages.id, NOT NULL |
+| target_language_id | BIGINT UNSIGNED | FK → languages.id, NOT NULL |
+| created_by_id | BIGINT UNSIGNED | FK → users.id, NOT NULL |
+| created_at | DATETIME | NOT NULL |
+| updated_at | DATETIME | NOT NULL |
 
-### Language
-Represents a language, such as English, Finnish, or German.
+#### `units`
+| Column | Type | Constraints |
+|---|---|---|
+| id | BIGINT UNSIGNED | PK, AUTO_INCREMENT |
+| title | VARCHAR(255) | NOT NULL |
+| course_id | BIGINT UNSIGNED | FK → courses.id, NOT NULL |
+| created_at | DATETIME | NOT NULL |
+| updated_at | DATETIME | NOT NULL |
 
-Each language has:
+#### `sentences`
+| Column | Type | Constraints |
+|---|---|---|
+| id | BIGINT UNSIGNED | PK, AUTO_INCREMENT |
+| text_target | NVARCHAR(1000) | NOT NULL |
+| text_source | NVARCHAR(1000) | NOT NULL |
+| unit_id | BIGINT UNSIGNED | FK → units.id, NOT NULL |
+| user_id | BIGINT UNSIGNED | FK → users.id, NOT NULL |
+| created_at | DATETIME | NOT NULL |
+| updated_at | DATETIME | NOT NULL |
 
-- A name
-- A two-letter language code
+#### `words`
+| Column | Type | Constraints |
+|---|---|---|
+| id | BIGINT UNSIGNED | PK, AUTO_INCREMENT |
+| term | VARCHAR(255) | NOT NULL |
+| lemma | VARCHAR(255) | NULLABLE |
+| translation | VARCHAR(255) | NULLABLE |
+| language_id | BIGINT UNSIGNED | FK → languages.id, NOT NULL |
+| created_at | DATETIME | NOT NULL |
+| updated_at | DATETIME | NOT NULL |
 
-Languages are used in courses and words.
+#### `sentence_word` (Pivot — Many-to-Many)
+| Column | Type | Constraints |
+|---|---|---|
+| sentence_id | BIGINT UNSIGNED | FK → sentences.id, NOT NULL |
+| word_id | BIGINT UNSIGNED | FK → words.id, NOT NULL |
 
-### Course
-A course represents a learning path between two languages.
+**Design note:** The many-to-many relationship between Sentences and Words is implemented
+as a standard Laravel pivot table. No separate Eloquent model class is needed — Laravel's
+`belongsToMany()` handles this entirely through the pivot table. This is the correct
+normalized approach: a `SentenceWord` model class would be unnecessary indirection.
 
-Examples:
-
-- English to Finnish
-- German to Finnish
-
-Each course:
-
-- Has a title
-- Has one source language
-- Has one target language
-- Is created by one user (teacher)
-
-A course contains multiple units.
-
-### Unit
-A unit is a lesson within a course.
-
-Examples:
-
-- Greetings
-- Shopping
-- At the Airport
-
-Each unit:
-
-- Has a title
-- Belongs to one course
-
-A unit contains multiple sentences and student submissions.
-
-### Sentence
-A sentence is the main learning item.
-
-Each sentence contains:
-
-- Text in the target language
-- Translation in the source language
-
-Each sentence:
-
-- Belongs to one unit
-- Is created by one user
-
-A sentence can be connected to multiple words.
-
-### Word
-A word is a vocabulary item.
-
-Each word may contain:
-
-- The word itself
-- Its base form (lemma)
-- Its translation
-
-Each word belongs to one language.
-
-A word can appear in multiple sentences.
-
-### Sentence-Word Link
-This is a connection between sentences and words.
-
-It allows:
-
-- One sentence to contain many words
-- One word to appear in many sentences
-
-This is a many-to-many relationship.
-
-### Submission
-A submission stores a student's answer to an exercise.
-
-Each submission includes:
-
-- Exercise type (for example: multiple choice, translation, scramble)
-- Question text
-- Student's answer
-- Correct answer
-- Accuracy score
-
-Each submission:
-
-- Belongs to one user
-- Belongs to one unit
-
-Submissions are used to track student performance.
+#### `submissions`
+| Column | Type | Constraints |
+|---|---|---|
+| id | BIGINT UNSIGNED | PK, AUTO_INCREMENT |
+| user_id | BIGINT UNSIGNED | FK → users.id, NOT NULL |
+| unit_id | BIGINT UNSIGNED | FK → units.id, NOT NULL |
+| type | VARCHAR(50) | NOT NULL (mcq, translation, scramble) |
+| question_text | NVARCHAR(1000) | NOT NULL |
+| provided_answer | NVARCHAR(1000) | NOT NULL |
+| correct_answer | NVARCHAR(1000) | NOT NULL |
+| accuracy | DECIMAL(5,2) | NOT NULL |
+| created_at | DATETIME | NOT NULL |
+| updated_at | DATETIME | NOT NULL |
 
 ---
 
