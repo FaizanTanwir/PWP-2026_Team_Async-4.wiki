@@ -170,9 +170,22 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
-Using functional tests with Jest, we were able to identify and resolve data integrity issues in `Sentences` and `Attempts` modules. We had records where child resources were not correctly mapping the parent foreign keys during `PATCH`.
+Tests are written with **PHPUnit** and reside in `laravel-api/tests/`.
 
-Also when edge cases like `NotFoundException (404)` ensured that our API handles errors gracefully when user requests a resource that does not exist. This was critical to prevent internal server errors (500).
+- `tests/Feature/` — HTTP-level integration tests that exercise full request/response cycles.
+- `tests/Unit/` — Isolated tests for service classes and models.
+
+Run tests:
+```bash
+docker exec linguist_app php artisan test
+# With coverage:
+docker exec linguist_app php artisan test --coverage
+```
+
+Key scenarios tested: successful CRUD for all resources, 404 on missing resource,
+422 on invalid input, 401 on unauthenticated access, 403 on unauthorized role access,
+cascade deletion behavior.
+
 
 ---
 
@@ -324,7 +337,7 @@ This section lists the additional features that will be graded as part of the AP
 
 </details>
 
-### URL Converters
+### URL Converters — Laravel Route Model Binding
 
 <details>
 <summary>
@@ -341,9 +354,32 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 The API utilizes NestJS Pipes (specifically `ParseIntPipe`) as URL converters for every :id parameter. This ensures that incoming string segments from the URL are automatically validated and cast to Number types before reaching the controller.
 
+Laravel's **Route Model Binding** serves as the URL converter mechanism. Every `{language}`,
+`{course}`, `{unit}`, `{sentence}`, `{word}`, and `{submission}` parameter in a route is
+automatically resolved to the corresponding Eloquent model instance before the controller
+method is called. If no record exists for the given ID, Laravel returns `404 Not Found`
+automatically, without any controller code.
+
+```php
+// routes/api.php
+Route::get('/courses/{course}/units', [UnitController::class, 'index']);
+
+// UnitController.php — $course is already a Course model, not an integer
+public function index(Course $course): JsonResponse
+{
+    return response()->json($course->units);
+}
+```
+
+This is equivalent to a URL converter: the string ID from the URL is converted to a typed
+object before business logic runs, centralizing the "does this resource exist?" check.
+
+All URL parameters use implicit binding by primary key (`id`). No parameters use raw
+integers without binding, ensuring consistent 404 handling throughout the API.
+
 ---
 
-### Schema Validation
+### Schema Validation — Laravel Form Requests
 
 <details>
 <summary>
@@ -358,7 +394,39 @@ Write a short description of your JSON schemas, including key decision making fo
 
 :pencil2: *Write your text here*
 
-We implemented schema validation using `class-validator` and `class-transformer` within our DTOs (Data Transfer Objects). For instance, in `CreateAttemptDto`, we enforce that `score` must be a number between 0-100 and `audio_url` must be a valid string. This ensures that only semantically correct data enters our system, maintaining high code quality and preventing database corruption.
+Incoming request bodies are validated using **Laravel Form Request** classes in
+`app/Http/Requests/`. Each endpoint has a dedicated Request class that defines
+validation rules, ensuring only semantically correct data reaches the controller.
+
+Example — `StoreLanguageRequest`:
+```php
+public function rules(): array
+{
+    return [
+        'name' => ['required', 'string', 'max:255'],
+        'code' => ['required', 'string', 'max:10', 'unique:languages,code'],
+    ];
+}
+```
+
+Example — `StoreSentenceRequest`:
+```php
+public function rules(): array
+{
+    return [
+        'text_source'         => ['required', 'string', 'max:1000'],
+        'text_target'         => ['nullable', 'string', 'max:1000'],
+        'words'               => ['required', 'array', 'min:1'],
+        'words.*.term'        => ['required', 'string', 'max:255'],
+        'words.*.lemma'       => ['nullable', 'string', 'max:255'],
+        'words.*.translation' => ['nullable', 'string', 'max:255'],
+    ];
+}
+```
+
+Validation failures return `422 Unprocessable Entity` with a structured error body
+listing each field's violations.
+
 
 ---
 
@@ -377,17 +445,22 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 :pencil2: *Write your text here*
 
-We implemented a Selective Caching Strategy using the NestJS `CacheModule`.
+A selective caching strategy is implemented using **Laravel's cache layer**:
 
-##### Justification:
-- **`/languages` (Cached - 300s):** This is a static collection. New languages are rarely added, making this a good resource to cache.
-- **`/courses` & `/units` (Not Cached):** These resources are currently under active development. We have bypassed caching here to ensure that as teachers build the curriculum, the "Current State" is always visible without stale data issues.
-- **`/sentences` (Not Cached):** Because posting a sentence triggers an external AI translation (LibreTranslate), the result is dynamic and unique. Caching here could lead to "Race Conditions" where the user sees a previous translation instead of the one currently being processed.
-- **`/attempts` (Never Cached):** These are "Write-Heavy" resources. Every request is a unique user recording. Caching would provide 0% hit-rate and only waste server memory.
+| Endpoint | Cached? | Duration | Justification |
+|---|---|---|---|
+| `GET /api/languages` | ✅ Yes | 300 seconds | Languages rarely change; high read frequency; safe to cache. |
+| `GET /api/courses` | ❌ No | — | Actively modified by teachers; stale data would be confusing. |
+| `GET /api/units` | ❌ No | — | Same as courses — curriculum under active development. |
+| `GET /api/units/{id}/sentences` | ❌ No | — | Sentence creation triggers a LibreTranslate call; the teacher expects to see the result immediately. Caching risks showing stale translations. |
+| `GET /api/submissions` | ❌ No | — | Write-heavy per-user data. Every quiz attempt is unique; cache hit rate would be near zero. |
+
+Cache for `/api/languages` is invalidated on any successful `POST`, `PATCH`, or `DELETE`
+to the Languages resource.
 
 ---
 
-### Authentication
+### Authentication — Laravel Sanctum
 
 <details>
 <summary>
@@ -402,11 +475,29 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 :pencil2: *Write your text here*
 
-The authentication system is currently under development. It would be a robust Role-Based Access Control (RBAC) architecture. This future-proof design is intended to distinguish between different user tiers:
+Authentication is implemented using **Laravel Sanctum** (token-based, not cookie-based).
+Role enforcement uses **Spatie Laravel Permission**.
 
-- Public/Student Access: Read-only access to learning materials and the ability to submit practice attempts.
+**Flow:**
+1. `POST /api/login` — validates credentials; returns a Sanctum personal access token.
+2. Client includes `Authorization: Bearer <token>` on all subsequent requests.
+3. Laravel Sanctum middleware (`auth:sanctum`) validates the token on each request.
+4. Role middleware (`role:teacher`) restricts write operations to teachers.
 
-- Teacher/Admin Access: Full CRUD permissions for managing languages, courses, and linguistic data.
+**Per-resource authentication requirements:**
+
+| Resource | GET | POST | PATCH | DELETE |
+|---|---|---|---|---|
+| Languages | Public | Teacher | Teacher | Teacher |
+| Courses | Public | Teacher | Teacher | Teacher |
+| Units | Public | Teacher | Teacher | Teacher |
+| Sentences | Auth required | Teacher | Teacher | Teacher |
+| Words | — | — | Teacher | Teacher |
+| Submissions | Auth (own data) | Auth (student) | — | Auth (own data) |
+
+Public read access on Languages, Courses, and Units allows prospective students to
+browse available content without registering. All write operations require a valid token
+with the `teacher` role. Submission access is scoped to the authenticated user's own records.
 
 ---
 
@@ -416,13 +507,7 @@ The authentication system is currently under development. It would be a robust R
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
-We utilized Gemini as a collaborative programming assistant throughout the development of this API. AI was used to:
-
-- Generate boilerplate NestJS service and controller spec files confirm that the edge cases are handled properly.
-
-- Debug TypeORM relationship mapping issues.
-
-- Used for documentation.
+We utilised Gemini as a collaborative programming assistant to debug the issues in the API. Claude (Anthropic) was used to help format and review this wiki. Implementation decisions, code, and architectural choices are the team's own work.
 
 ---
 
