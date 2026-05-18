@@ -70,7 +70,7 @@ with the AsyncLinguist REST API using **Axios** with bearer token authentication
 **Why this client?** The API is headless by design — it stores data and enforces
 business rules, but renders no HTML. The Vue SPA provides a role-aware interface
 that makes the API's capabilities accessible to non-technical teachers and students,
-while the client-side quiz engine adds interaction complexity beyond simple API mirroring.
+while the dynamic quiz generation adds interaction complexity beyond simple API mirroring.
 
 **API resources and methods accessed:**
 
