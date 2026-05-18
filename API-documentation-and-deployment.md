@@ -104,16 +104,15 @@ graph TB
         
         subgraph DN [Docker Network: linguist_network]
             Nginx[Nginx Proxy Manager <br> Port 80/443]
-            Laravel[Laravel App Container <br> Port 8000]
+            
+            subgraph Laravel_Stack [Laravel Container Context]
+                Laravel[Laravel 11 App <br> Port 8000]
+                Queue[Background Worker <br> artisan queue:work]
+            end
+            
             MySQL[(MySQL 8.0 <br> Port 3306)]
             LT[LibreTranslate <br> Port 5000]
             PMA[PhpMyAdmin <br> Port 9000 - dev only]
-        end
-        
-        subgraph OS [Host Level Processes]
-            Sup[Supervisor Monitor]
-            Serve[php artisan serve]
-            Queue[php artisan queue:work]
         end
     end
 
@@ -122,9 +121,10 @@ graph TB
     Laravel -->|Eloquent| MySQL
     Laravel -->|HTTP /translate| LT
     Laravel -.-> PMA
-    Sup -->|Manages| Serve
-    Sup -->|Manages| Queue
+    Queue -->|Processes Jobs| MySQL
+    Queue -->|HTTP /translate| LT
 ```
+
 
 
 ---
