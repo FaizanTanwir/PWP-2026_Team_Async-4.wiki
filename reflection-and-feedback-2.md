@@ -65,9 +65,14 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
+- Currently there is no token refreshing mechanism. Laravel Sanctum tokens do not automatically expire in our current setup. Adding some expiry and token refreshing mechanism would enhance the security.
 
+- We should have a proper CI/CD pipeline. Currently we are doing it manually. CI/CD pipeline would make sure no untested code goes to deployment.
 
-:pencil2: *Write here your text*
+- Pagination should have been added when displaying sentences within a unit. Currently all the sentences within a unit are returned which is not efficient.
+
+- We should have version controlled the architecture diagram in a format like draw.io xml so that it was in sync with the docker compose configuration
+
 
 ---
 
@@ -87,7 +92,9 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: *Write here your text*
+- Authentication should have been implemented right before working on any resource. As a result of this, we had to redo a lot of already done work to make sure authentication is implemented. Had to update test cases as well.
+
+- Inline code documentation should have been done. I was always under the impression that the tests are substitute for the documentation. When the code changes, I only have to change the tests and code and save time and hassle of changing the comments. Our D3 evaluation lost the full documentation point because inline documentation was absent
 
 ---
 
@@ -108,7 +115,9 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+- I loved the part related to Dockerization. How easy it was to set everything up on all the team memeber's machines without installing anything extra. This helped a seamless contribution among the group members. Our group was using a variety of OS ranging from Windows 10,11 to Kali Linux.
+
+- I really liked setting up LibreTranslate efficiently. Initially we didn't read the whole documentation and we tried loading all the language models. It caused my laptop to crash as it was taking more than 10GB of RAM. I am using linux so I didn't remember that I had enabled the docker daemons to start on boot AND the libretranslate service's restart policy was `unless-stopped`. So I got into a pickle as my linux machine would start normally but the display drivers wouldn't load as all the RAM was taken by libretranslate. I learned some new things when I ran into this issue. Had to open the terminal and undo what I just did.
 
 ---
 
@@ -128,7 +137,9 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+- The course was great. Covered the whole journey of api creation from the idealization to the deployment. The deliverables were nicely designed as each one was achieving a considerable milestone in the process.
+
+- One improvement I would suggest is to have some sort of a tutorial, readme or intro guide for the users who are using CSC platform for the very first time. I would really like to see some blogs which are directed towards the first time users of CSC. I tried my best to get hold of it, but it was very confusing for me.
 
 ---
 
