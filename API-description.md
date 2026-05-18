@@ -224,13 +224,12 @@ It serves two user types based on role.
 **Teacher use of the API:**
 A teacher building a "Finnish for Beginners" course would:
 1. Authenticate: `POST /api/login` → receives a Sanctum bearer token stored in the browser.
-2. Register a Language: `POST /api/languages` with `{name: "Finnish", code: "fi"}`.
-3. Create a Course: `POST /api/languages/1/courses` specifying source and target language IDs.
-4. Add Units: `POST /api/courses/1/units` for each thematic chapter.
-5. Add Sentences: `POST /api/units/1/sentences` with `text_source` and an array of words.
+2. Create a Course: `POST /api/languages/1/courses` specifying source and target language IDs.
+3. Add Units: `POST /api/courses/1/units` for each thematic chapter.
+4. Add Sentences: `POST /api/units/1/sentences` with `text_source` and an array of words.
    The API calls LibreTranslate in the background and populates `text_target` and Word
    resources automatically. The teacher reviews and may `PATCH` any word.
-6. Manage existing content: `PATCH` and `DELETE` on individual resources.
+5. Manage existing content: `PATCH` and `DELETE` on individual resources.
 
 **Student use of the API:**
 1. Browse courses: `GET /api/languages/{id}/courses`, `GET /api/courses/{id}/units`.
