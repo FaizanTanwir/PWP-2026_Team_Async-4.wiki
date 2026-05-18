@@ -260,10 +260,13 @@ from the `personal_access_tokens` database table on each request — no session 
 no server-side session storage.
 
 Example: A student submitting a quiz answer sends:
+```text
 POST /api/submissions HTTP/1.1
 Authorization: Bearer 3|abc123...
 Content-Type: application/json
 {"unit_id": 7, "sentence_id": 12, "type": "translation", "provided_answer": "Ich habe Hunger"}
+```
+
 The server extracts user identity from the token, validates, scores, and stores the submission
 entirely from the information in this single request.
 
@@ -307,12 +310,6 @@ allowing clients to navigate the resource graph without hardcoding URIs.
 Clients can follow `links.units` from a course to reach its units, then `links` in a unit
 to reach its sentences, without constructing URLs themselves.
 
----
-
-- **Addressability:** Every resource in the API is uniquely identified by a URI. For example, a specific unit is addressable at `/units/5`.
-- **Uniform Interface:** We use standard HTTP methods according to their semantic meaning: `GET` for safe retrieval, `POST` for creation, `PATCH` for partial updates, and `DELETE` for removal. We use standard HTTP status codes (201 Created, 204 No Content, 404 Not Found) to communicate state.
-- **Statelessness:** The server does not store client context between requests. Each request (e.g., submitting a new Attempt) contains all the information needed to process it.
-- **Connectedness:** Our API implementation includes relational IDs in responses (e.g., a Sentence object includes the `unitId` and links to `attempts`). This allows clients to navigate from a sentence to its individual words or its performance history without hardcoding every URI.
 ---
 
 ## Extras
