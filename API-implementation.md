@@ -313,6 +313,31 @@ Connectedness is implemented in this API through Logical Resource Nesting. This 
 This section lists the additional features that will be graded as part of the API but are not required. In addition to implementing the feature you are also asked to write a short description for each. Please, note that you need to **document here** those aspects if you want to be graded. Is not enough to include them in the code. 
 </bloquote>
 
+##### 1- Asynchronous Bulk Content Processing
+
+To handle large-scale course creation, we implemented a **Bulk Upload** feature that accepts `multipart/form-data` (text files). Instead of processing these files synchronously—which would cause the request to time out and degrade server performance—we utilize **Laravel Queues**.
+
+**Key Technical Aspects:**
+- Job Dispatching: The API immediately returns a success response to the teacher, while the actual parsing and translation of the file are pushed to a background worker.
+
+- Resource Efficiency: This ensures the main API remains responsive to other users while the system handles intensive I/O operations in the background.
+
+##### 2. Administrative Management System (Filament/Admin Panel)
+We implemented a dedicated, secure Admin Panel that operates independently of the main user interface. This provides a centralized dashboard for system administrators to perform high-level management tasks.
+
+**Key Technical Aspects:**
+- User Management: Admins can create, update, and manage student and teacher accounts, including role assignments and password resets.
+
+- Extensibility: The panel is built with an extensible architecture, allowing for future resource management (such as course moderation or site-wide statistics) to be added without modifying the core API controllers.
+
+##### 3. Interactive API Documentation (Swagger/Scramble)
+To ensure our system meets professional developer standards, we integrated a Dedicated Documentation Page hosted directly on the API server. This serves as a "Single Source of Truth" for anyone looking to integrate with or audit the Linguist API.
+
+**Key Technical Aspects:**
+- Auto-Discovery: The documentation is dynamically generated based on our controller type-hints and validation rules, ensuring it is always in sync with the actual code.
+
+- Sandboxing: It allows developers to test endpoints in real-time directly from the browser, significantly reducing the "time-to-first-call" for new contributors or team members.
+
 </details>
 
 ### URL Converters — Laravel Route Model Binding
