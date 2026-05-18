@@ -108,7 +108,7 @@ graph TB
             Nginx[Nginx Proxy Manager <br> Port 80/443]
             
             subgraph Laravel_Stack [Laravel Container Context]
-                Laravel[Laravel 11 App <br> Port 8000]
+                Laravel[Laravel 12 App <br> Port 8000]
                 Queue[Background Worker <br> artisan queue:work]
             end
             
@@ -152,7 +152,7 @@ List all components you are using and a description of the role and functionalit
 
 | Component | Role | Necessity | Alternatives |
 |---|---|---|---|
-| **Laravel 11** | PHP backend framework; implements REST API, auth, business logic, ORM | Core — defines the API | Symfony, Lumen |
+| **Laravel 12** | PHP backend framework; implements REST API, auth, business logic, ORM | Core — defines the API | Symfony, Lumen |
 | **MySQL 8.0** | Relational database storing all resource state | Core — persistent storage | PostgreSQL, MariaDB |
 | **Laravel Sanctum** | Token-based API authentication | Core — secures the API | Laravel Passport (OAuth), JWT |
 | **Spatie Permission** | Role-based access control (teacher/student) | Core — enforces authorization | Custom middleware |
