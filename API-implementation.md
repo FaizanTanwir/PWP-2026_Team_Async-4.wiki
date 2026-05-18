@@ -52,7 +52,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 ---
 
-The API is implemented in **Laravel 11 (PHP)** and follows a resource-oriented architecture
+The API is implemented in **Laravel 12 (PHP)** and follows a resource-oriented architecture
 with nested routes reflecting the data hierarchy. All routes are prefixed `/api/`.
 
 For project structure best practices, see:
