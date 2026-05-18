@@ -263,8 +263,7 @@ No model class for `sentence_word` is required. Laravel resolves the pivot autom
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
-During this deliverable, we utilized AI tools (Gemini) for initial brainstorming and to refine our concept. We used these tools to validate our project's resource hierarchy. We used AI to improve the linguistic quality of our final report, making sure the writing style remains formal and professional.
-
+Claude (Anthropic) was used to format this wiki section. The data model design and implementation choices are the team's own work.
 ---
 
 
